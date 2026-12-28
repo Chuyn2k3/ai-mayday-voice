@@ -1,0 +1,958 @@
+{
+ "tag": "tron_zipformer",
+ "asr": "zipformer",
+ "cases": {
+  "case_03": {
+   "asr_model": "VietASR Zipformer int8",
+   "timings": {
+    "asr_sec": 9.54,
+    "diarization_sec": 4.95,
+    "llm_load_sec": 4.2,
+    "roles_sec": 0.01,
+    "pass_secs": {
+     "pass1_hoan_canh_san_phu": 76.37,
+     "pass2_phu_mach_dot_thuoc": 47.92,
+     "pass3_tien_su": 58.6
+    },
+    "llm_infer_sec": 182.9,
+    "llm_sec": 187.1,
+    "total_sec": 201.59
+   },
+   "warnings": [],
+   "labeled_dialogue": "1 BS: chào chị hôm nay tôi hỏi lại từ đầu để ghi bệnh chị cho biết họ tên và năm sinh được không\n2 BN: em tên là nguyễn thu hà sinh ngày mười hai tháng tư năm một nghìn chín trăm chín mươi tám\n3 BS: hiện chị bao nhiêu tuổi\n4 BN: em hai mươi tám tuổi\n5 BS: chị làm công việc gì hiện ở đâu\n6 BN: em là nhân viên kế toán em đang sống ở quận cầu giấy hà nội địa chỉ chi tiết em sẽ điền vào phiếu hành chính sau\n7 BS: tôi ghi nhận địa chỉ chi tiết chưa được cung cấp mã bệnh nhân và thông tin bảo hiểm y tế đã có trên phiếu tiếp nhận chưa\n8 BN: mã bệnh nhân giả lập của em là em m không không ba em có bảo hiểm y tế còn số thẻ em không nhớ\n9 BS: số điện thoại liên hệ thì sao\n10 BN: em chưa đọc số điện thoại trong buổi ghi âm này nếu cần em sẽ bổ sung trên phiếu\n11 BS: được bây giờ chị kể lý do đến khám\n12 BN: em bị nổi những mảng đỏ và ngứa lặp đi lặp lại dạo gần đây nó xuất hiện nhiều hơn làm em mất ngủ nên em muốn khám lại\n13 BS: tình trạng bắt đầu từ khi nào\n14 BN: khoảng bốn tháng trước ban đầu một tuần chỉ bị một hoặc hai hôm trong ba tuần gần đây gần như hôm nào em cũng có nốt\n15 BS: lần đầu xuất hiện chị có nhớ vừa dùng thuốc mới ăn món lạ hoặc bị bệnh gì không\n16 BN: em không nhớ có thuốc mới hôm đó em ăn ở nhà như bình thường trước đấy em có bị cảm nhẹ nhưng em không chắc hai việc có liên quan\n17 BS: chị mô tả hình dạng những nốt nổi lên\n18 BN: chúng là những sởn phù hơi gồ trên da có nốt nhỏ cỡ hạt đầu có mảng lớn hơn khoảng hai đến ba căng ti mét\n19 BN: vì ngoài đỏ giữa nhạc màu hơn\n20 BS: chúng thường ở vị trí nào\n21 BN: chủ yếu ở hai cánh tay bụng và đùi có hôm nổi thêm ở lưng em không thấy ở lòng bàn tay\n22 BS: một nốt riêng lẻ tồn tại bao lâu\n23 BN: thường khoảng hai hoặc ba tiếng rồi lặn nốt này hết thì có thể nốt khác nổi chỗ khác\n24 BS: có nốt nào giữ nguyên một vị trí hơn hai mươi bốn tiếng không\n25 BN: em chưa thấy nốt nào như vậy\n26 BS: sau khi lặn da có để lại vết bầm hoặc vết thâm không\n27 BN: không thường gia trở lại như cũ nếu em gãi mạnh thì có vẹt đỏ một lúc\n28 BS: mức độ ngứa thế nào\n29 BN: ngứa khá nhiều nhất là buổi tối có đêm em thức giấc hai lần vì ngứa\n30 BS: vợt đỏ sau khi giải có nổi lên thành đường không\n31 BN: có đôi khi nhưng em chưa được làm tét da vẽ nổi nên em không biết có đúng là như vậy không\n32 BS: chị có nhận thấy điều gì làm các nốt xuất hiện nhiều hơn\n33 BN: khi tắm nước nóng hoặc vận động ra mồ hôi thì dễ nổi hơn lúc căng thẳng ở công ty em cũng thấy ngứa hơn nhưng có hôm ở nhà nghỉ ngơi vẫn bị\n34 BS: như vậy không phải lần nào cũng có một yếu tố rõ ràng\n35 BN: vâng em không muốn ghi là do thức ăn vì em chưa nhận ra món ăn nào luôn gây nổi nốt\n36 BS: chị từng bị sưng môi sưng mí mắt hoặc sưng lưỡi chưa\n37 BN: khoảng hai tuần trước em bị phù môi một lần môi trên sưng lên vào buổi sáng đến chiều thì đỡ\n38 BN: có một lần mí mắt hơi sưng nửa\n39 BS: hai lần phù đó có xuất hiện cùng lúc với sởn phù không\n40 BN: lần phù môi có nốt ngứa ở tay còn lần sưng mí mắt thì em không nhớ rõ\n41 BS: chị có bị phù lưỡi khó thở hoặc cảm giác nghẹn cổ trong các lần đó không\n42 BN: không có phù lưỡi em cũng không bị khó thở hay nghẹn cổ\n43 BS: chị đã từng được chẩn đoán phản vệ chưa\n44 BN: chưa à\n45 BS: trước đây chị có hen viêm mũi dị ứng viêm da cơ địa hoặc bệnh tuyến giáp không\n46 BN: em có viêm mũi dị ứng bác sĩ nói từ vài năm trước em không bị hen viêm da cơ địa thì em chưa từng được chẩn đoán\n47 BN: bệnh tuyến giáp em cũng chưa biết là có hay không\n48 BS: có dị ứng thuốc nào đã được xác nhận không\n49 BN: chưa có thuốc nào được xác nhận là em dị ứng năm ngoái em uống một loại thuốc giảm đau rồi thấy ngứa nhưng lúc đó em cũng đang nổi nốt nên em không biết có phải do thuốc không\n50 BN: em không nhớ tên thuốc\n51 BS: tôi sẽ ghi là nghi ngờ chưa xác định thuốc không ghi thành dị ứng thuốc đã xác nhận chị có dị ứng thức ăn đã được chẩn đoán không\n52 BN: chưa có em ăn tôm bình thường thỉnh thoảng em thấy ngứa sau bữa ăn nhưng không lặp lại với cùng một món\n53 BS: người nhà có ai bị tình trạng tương tự không\n54 BN: mẹ em từng nói có vài đợt nổi mề đây nhưng em không biết mẹ có bệnh mãn tính hay không\n55 BN: trong nhà chưa ai nói mình từng bị phù mạch\n56 BS: trong bốn tháng qua chị đã dùng thuốc gì cho tình trạng này\n57 BN: em có mang vỏ hộp thuốc đã được kê ở lần khám trước trên hộp ghi cturine mười miligam em uống mỗi ngày một viên vào buổi tối trong khoảng mười ngày\n58 BS: sau mười ngày chị thấy thế nào\n59 BN: ngứa giảm nốt nổi ít hơn nhưng em ngủ hơi buồn vào buổi sáng em ngừng thuốc sau đó vì đã hết thuốc\n60 BN: rồi vài ngày sau nốt lại xuất hiện\n61 BS: chị có tự tăng liều hoặc dùng thêm thuốc khác không\n62 BN: không em chỉ bôi kem dưỡng ẩm em không nhớ tên loại kem\n63 BS: các đợt trước đã từng phải vào viện hoặc cấp cứu chưa\n64 BN: chưa em chỉ khám ngoại trú một lần\n65 BS: chị có mang kết quả xét nghiệm nào không\n66 BN: em mang bảng xét nghiệm máu làm tháng trước trên phiếu có công thức máu và chỉ số tsh nhưng em chưa đọc rõ từng con số\n67 BN: em muốn bác sĩ xem phiếu chứ không muốn đoán kết quả qua lời nói\n68 BS: đúng trong bản ghi âm này chúng ta ghi có phiếu xét nghiệm nhưng chưa đọc giá trị chị đã làm ast\n69 BS: hay xét nghiệm kháng thể đặc hiệu nào chưa\n70 BN: chưa làm ast em cũng không nhớ mình từng làm xét nghiệm kháng thể nào liên quan đến mày đây\n71 BS: có lưu mẫu huyết thanh cho lần khám này không\n72 BN: em chưa được thông báo về việc lưu huyết thanh\n73 BS: trong tuần vừa rồi chị có ghi lại số nốt và mức độ ngứa mỗi ngày để tính u as bảy không\n74 BN: em chỉ ghi bốn ngày không đủ cả bảy ngày vì thế em chưa có điểm u as bảy hoàn chỉnh\n75 BS: chỉ có kết quả gle hoặc uct đã làm ở quầy tiếp nhận không\n76 BN: em chưa làm hai bản đó nhưng em muốn nói tình trạng này làm em khó ngủ và mất tập trung khi làm việc\n77 BS: tôi gây ảnh hưởng đến giấc ngủ và công việc theo lời chị không tự suy ra điểm dl q hay uct\n78 BS: có tác dụng phụ nào khác từ thuốc đã dùng ngoài buồng ngủ không\n79 BN: em không nhận thấy tác dụng phụ khác\n80 BS: hôm nay tôi sẽ ghi nhận lời kể xem trực tiếp da và phiếu xét nghiệm trước khi hoàn tất chẩn đoán\n81 BS: trong đoạn ghi âm này tôi chưa kết luận loại mày đây cụ thể và chưa đọc phương án điều trị mới\n82 BN: vâng em muốn xem lại bản ghi bệnh án trước khi xác nhận vì có vài chỗ em không nhớ chắc\n83 BS: được những mục chưa có thông tin như kết quả xét nghiệm cụ thể và điểm số sẽ để trống để bổ sung sau",
+   "record": {
+    "hoanCanh": {
+     "mode": {
+      "dong": [
+       14,
+       33
+      ],
+      "value": "cahai",
+      "quote": "[14 BN] khoảng bốn tháng trước ban đầu một tuần chỉ bị một hoặc hai hôm trong ba tuần gần đây gần như hôm nào em cũng có nốt | [33 BN] khi tắm nước nóng hoặc vận động ra mồ hôi thì dễ nổi hơn lúc căng thẳng ở công ty em cũng thấy ngứa hơn nhưng có hôm ở nhà nghỉ ngơi vẫn bị"
+     },
+     "triggers": {
+      "dong": [
+       33
+      ],
+      "value": [
+       "vandong"
+      ],
+      "quote": "[33 BN] khi tắm nước nóng hoặc vận động ra mồ hôi thì dễ nổi hơn lúc căng thẳng ở công ty em cũng thấy ngứa hơn nhưng có hôm ở nhà nghỉ ngơi vẫn bị"
+     },
+     "sites": {
+      "dong": [
+       21
+      ],
+      "value": [
+       "chitren",
+       "than",
+       "chiduoi"
+      ],
+      "quote": "[21 BN] chủ yếu ở hai cánh tay bụng và đùi có hôm nổi thêm ở lưng em không thấy ở lòng bàn tay"
+     },
+     "preg": {
+      "dong": [],
+      "value": null,
+      "quote": null
+     }
+    },
+    "sanPhu": {
+     "size": {
+      "dong": [
+       18
+      ],
+      "value": "gt5",
+      "quote": "[18 BN] chúng là những sởn phù hơi gồ trên da có nốt nhỏ cỡ hạt đầu có mảng lớn hơn khoảng hai đến ba căng ti mét"
+     },
+     "dur": {
+      "dong": [
+       23
+      ],
+      "value": "2-6h",
+      "quote": "[23 BN] thường khoảng hai hoặc ba tiếng rồi lặn nốt này hết thì có thể nốt khác nổi chỗ khác"
+     },
+     "time": {
+      "dong": [
+       29
+      ],
+      "value": "dem",
+      "quote": "[29 BN] ngứa khá nhiều nhất là buổi tối có đêm em thức giấc hai lần vì ngứa"
+     },
+     "count": {
+      "dong": [],
+      "value": null,
+      "quote": null
+     },
+     "loc": {
+      "dong": [
+       21
+      ],
+      "value": "hai cánh tay bụng và đùi",
+      "quote": "[21 BN] chủ yếu ở hai cánh tay bụng và đùi có hôm nổi thêm ở lưng em không thấy ở lòng bàn tay"
+     },
+     "worse": {
+      "dong": [
+       29
+      ],
+      "value": "ngứa",
+      "quote": "[29 BN] ngứa khá nhiều nhất là buổi tối có đêm em thức giấc hai lần vì ngứa"
+     }
+    },
+    "phuMach": {
+     "angioN": {
+      "dong": [
+       37,
+       38
+      ],
+      "value": 2,
+      "quote": "[37 BN] khoảng hai tuần trước em bị phù môi một lần môi trên sưng lên vào buổi sáng đến chiều thì đỡ | [38 BN] có một lần mí mắt hơi sưng nửa"
+     },
+     "angioHosp": {
+      "dong": [
+       64
+      ],
+      "value": 0,
+      "quote": "[64 BN] chưa em chỉ khám ngoại trú một lần"
+     },
+     "throatNow": {
+      "dong": [],
+      "value": null,
+      "quote": null
+     },
+     "angioLoc": {
+      "dong": [
+       37,
+       38
+      ],
+      "value": "môi, mí mắt",
+      "quote": "[37 BN] khoảng hai tuần trước em bị phù môi một lần môi trên sưng lên vào buổi sáng đến chiều thì đỡ | [38 BN] có một lần mí mắt hơi sưng nửa"
+     }
+    },
+    "dotTruocVaThuoc": {
+     "prevEp": {
+      "dong": [
+       37,
+       38,
+       40
+      ],
+      "value": 2,
+      "quote": "[37 BN] khoảng hai tuần trước em bị phù môi một lần môi trên sưng lên vào buổi sáng đến chiều thì đỡ | [38 BN] có một lần mí mắt hơi sưng nửa | [40 BN] lần phù môi có nốt ngứa ở tay còn lần sưng mí mắt thì em không nhớ rõ"
+     },
+     "course": {
+      "dong": [
+       14
+      ],
+      "value": "tungdot",
+      "quote": "[14 BN] khoảng bốn tháng trước ban đầu một tuần chỉ bị một hoặc hai hôm trong ba tuần gần đây gần như hôm nào em cũng có nốt"
+     },
+     "prevMeds": {
+      "dong": [
+       57,
+       59
+      ],
+      "value": [
+       {
+        "tenThuoc": "cturine",
+        "lieu": "mười miligam",
+        "dungBaoLau": "mười ngày",
+        "dapUng": "ngứa giảm nốt nổi ít hơn"
+       }
+      ],
+      "quote": "[57 BN] em có mang vỏ hộp thuốc đã được kê ở lần khám trước trên hộp ghi cturine mười miligam em uống mỗi ngày một viên vào buổi tối trong khoảng mười ngày | [59 BN] ngứa giảm nốt nổi ít hơn nhưng em ngủ hơi buồn vào buổi sáng em ngừng thuốc sau đó vì đã hết thuốc"
+     }
+    },
+    "tienSuBanThan": {
+     "coDia": {
+      "trangThai": {
+       "dong": [
+        46
+       ],
+       "value": "co",
+       "quote": "[46 BN] em có viêm mũi dị ứng bác sĩ nói từ vài năm trước em không bị hen viêm da cơ địa thì em chưa từng được chẩn đoán"
+      },
+      "ghiRo": {
+       "dong": [
+        46
+       ],
+       "value": "viêm mũi dị ứng",
+       "quote": "[46 BN] em có viêm mũi dị ứng bác sĩ nói từ vài năm trước em không bị hen viêm da cơ địa thì em chưa từng được chẩn đoán"
+      }
+     },
+     "giap": {
+      "trangThai": {
+       "dong": [
+        47
+       ],
+       "value": "kr",
+       "quote": "[47 BN] bệnh tuyến giáp em cũng chưa biết là có hay không"
+      },
+      "ghiRo": {
+       "dong": [
+        47
+       ],
+       "value": "chưa biết",
+       "quote": "[47 BN] bệnh tuyến giáp em cũng chưa biết là có hay không"
+      }
+     },
+     "tuMien": {
+      "trangThai": {
+       "dong": [],
+       "value": null,
+       "quote": null
+      },
+      "ghiRo": {
+       "dong": [],
+       "value": null,
+       "quote": null
+      }
+     },
+     "diUng": {
+      "trangThai": {
+       "dong": [
+        49
+       ],
+       "value": "kr",
+       "quote": "[49 BN] chưa có thuốc nào được xác nhận là em dị ứng năm ngoái em uống một loại thuốc giảm đau rồi thấy ngứa nhưng lúc đó em cũng đang nổi nốt nên em không biết có phải do thuốc không"
+      },
+      "ghiRo": {
+       "dong": [
+        49
+       ],
+       "value": "nghi ngờ chưa xác định thuốc",
+       "quote": "[49 BN] chưa có thuốc nào được xác nhận là em dị ứng năm ngoái em uống một loại thuốc giảm đau rồi thấy ngứa nhưng lúc đó em cũng đang nổi nốt nên em không biết có phải do thuốc không"
+      }
+     },
+     "phanVe": {
+      "trangThai": {
+       "dong": [
+        44
+       ],
+       "value": "khong",
+       "quote": "[43 BS] chị đã từng được chẩn đoán phản vệ chưa | [44 BN] chưa à"
+      },
+      "ghiRo": {
+       "dong": [
+        44
+       ],
+       "value": "chưa",
+       "quote": "[43 BS] chị đã từng được chẩn đoán phản vệ chưa | [44 BN] chưa à"
+      }
+     },
+     "viemNhiem": {
+      "trangThai": {
+       "dong": [],
+       "value": null,
+       "quote": null
+      },
+      "ghiRo": {
+       "dong": [],
+       "value": null,
+       "quote": null
+      }
+     },
+     "khac": {
+      "trangThai": {
+       "dong": [
+        46
+       ],
+       "value": "co",
+       "quote": "[46 BN] em có viêm mũi dị ứng bác sĩ nói từ vài năm trước em không bị hen viêm da cơ địa thì em chưa từng được chẩn đoán"
+      },
+      "ghiRo": {
+       "dong": [
+        46
+       ],
+       "value": "viêm mũi dị ứng",
+       "quote": "[46 BN] em có viêm mũi dị ứng bác sĩ nói từ vài năm trước em không bị hen viêm da cơ địa thì em chưa từng được chẩn đoán"
+      }
+     }
+    },
+    "tienSuGiaDinh": {
+     "fam": {
+      "dong": [
+       54
+      ],
+      "value": "co",
+      "quote": "[54 BN] mẹ em từng nói có vài đợt nổi mề đây nhưng em không biết mẹ có bệnh mãn tính hay không"
+     },
+     "famList": {
+      "dong": [
+       54
+      ],
+      "value": [
+       {
+        "ai": "mẹ",
+        "benhGi": "nổi mề đây"
+       }
+      ],
+      "quote": "[54 BN] mẹ em từng nói có vài đợt nổi mề đây nhưng em không biết mẹ có bệnh mãn tính hay không"
+     }
+    }
+   },
+   "drug_suggestions": {
+    "cturine": [
+     "Cetirizine",
+     "Levocetirizine",
+     "Cyclosporine"
+    ]
+   },
+   "score": {
+    "case_id": "case_03",
+    "rows": [
+     {
+      "field": "mode",
+      "expected": "cahai",
+      "actual": "cahai",
+      "dong": [
+       14,
+       33
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "triggers",
+      "expected": "vandong (+nuoc/coxat)",
+      "actual": "vandong",
+      "dong": [
+       33
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "sites",
+      "expected": "chitren, than, chiduoi",
+      "actual": "chitren, than, chiduoi",
+      "dong": [
+       21
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "size",
+      "expected": "gt5",
+      "actual": "gt5",
+      "dong": [
+       18
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "dur",
+      "expected": "2-6h",
+      "actual": "2-6h",
+      "dong": [
+       23
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "time",
+      "expected": "dem | chieu",
+      "actual": "dem",
+      "dong": [
+       29
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "angioN",
+      "expected": "2",
+      "actual": "2",
+      "dong": [
+       37,
+       38
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "angioLoc",
+      "expected": "môi, mí mắt",
+      "actual": "môi, mí mắt",
+      "dong": [
+       37,
+       38
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "prevMeds",
+      "expected": "cetirizine 10 mg, 10 ngày",
+      "actual": "tenThuoc=cturine, lieu=mười miligam, dungBaoLau=mười ngày, dapUng=ngứa giảm nốt nổi ít hơn",
+      "dong": [
+       57,
+       59
+      ],
+      "status": "DIEN_SAI",
+      "needs_review": false
+     },
+     {
+      "field": "coDia",
+      "expected": "co (viêm mũi DƯ)",
+      "actual": "co",
+      "dong": [
+       46
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "giap",
+      "expected": "kr",
+      "actual": "kr",
+      "dong": [
+       47
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "tuMien",
+      "expected": "null",
+      "actual": "null",
+      "dong": [],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "diUng",
+      "expected": "kr (giảm đau)",
+      "actual": "kr",
+      "dong": [
+       49
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "phanVe",
+      "expected": "khong | kr",
+      "actual": "khong",
+      "dong": [
+       44
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "viemNhiem",
+      "expected": "null",
+      "actual": "null",
+      "dong": [],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "fam",
+      "expected": "kr | co (mẹ)",
+      "actual": "co",
+      "dong": [
+       54
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     }
+    ],
+    "counts": {
+     "DUNG": 15,
+     "BO_SOT": 0,
+     "LAN_NULL_KR_KHONG": 0,
+     "DIEN_SAI": 1
+    },
+    "total": 16,
+    "penalty": 2
+   }
+  },
+  "case_04": {
+   "asr_model": "VietASR Zipformer int8",
+   "timings": {
+    "asr_sec": 10.7,
+    "diarization_sec": 5.39,
+    "llm_load_sec": 4.22,
+    "roles_sec": 0.01,
+    "pass_secs": {
+     "pass1_hoan_canh_san_phu": 70.99,
+     "pass2_phu_mach_dot_thuoc": 40.3,
+     "pass3_tien_su": 67.29
+    },
+    "llm_infer_sec": 178.59,
+    "llm_sec": 182.81,
+    "total_sec": 198.9
+   },
+   "warnings": [
+    "[phuMach.angioHosp] Có giá trị nhưng 'dong' rỗng -> xóa ô.",
+    "[tienSuBanThan.tuMien.trangThai] Chỉ có dòng BS, không có dòng BN nào ([50]) -> xóa ô.",
+    "Cần xem lại: dòng 51 được dùng chung cho 3 ô tiền sử (tienSuBanThan.giap, tienSuBanThan.viemNhiem, tienSuBanThan.khac)."
+   ],
+   "labeled_dialogue": "1 BS: chào anh trước khi hỏi bệnh anh cho biết họ tên và ngày tháng năm sinh\n2 BN: em tên trần minh quân sinh ngày hai mươi ba tháng chín năm một nghìn chín trăm chín mươi ba\n3 BS: anh làm nghề gì\n4 BN: em làm kỹ thuật viên bảo trì thiết bị công việc có lúc phải làm trong phòng lạnh có lúc phải ra ngoài trời\n5 BS: nơi ở hiện tại\n6 BN: em ở quận hà đông hà nội em chưa muốn đọc số nhà vào bản ghi âm thử nghiệm được\n7 BS: một địa chỉ chi tiết để trống anh có mang mã hồ sơ và thẻ bảo hiểm không\n8 BN: mã hồ sơ giả lập là em m không không bốn em có bảo hiểm y tế nhưng chưa đưa số thẻ trong buổi này\n9 BS: anh đến khám vì vấn đề gì\n10 BN: em bị những nốt nổi trên da kèm ngứa hôm nay em muốn hỏi vì chúng tái đi tái lại và lần này em có chụp ảnh để bác sĩ xem\n11 BS: những nốt đó bắt đầu từ khi nào\n12 BN: khoảng hai tháng trước em nói lại cho rõ không phải hai năm mà là hai tháng\n13 BS: lúc mới bắt đầu nốt xuất hiện bao nhiêu lần một tuần\n14 BN: ban đầu khoảng một lần mỗi tuần hai tuần gần đây thì bốn hoặc năm ngày trong tuần em thấy nốt\n15 BS: anh mô tả nốt nổi như thế nào\n16 BN: nốt nhỏ hơi gồ xung quanh đỏ có nốt chỉ vài mi li mét nhiều nốt nằm gần nhau thành một mảng\n17 BN: em có ảnh lúc nốt mới nổi và ảnh một tiếng sau\n18 BS: chủ yếu ở vùng nào\n19 BN: ở cảng tay cổ và ngực trên em không nhớ từng có nốt ở chân\n20 BS: một nốt tại cùng một vị trí tồn tại bao lâu\n21 BN: thường chừng ba mươi phút đến một tiếng nếu em không nhìn liên tục thì khó xác định chính xác\n22 BN: theo ảnh em chụp cùng một nốt đã lặn sau khoảng một tiếng rưỡi\n23 BS: có nốt nào kéo dài qua ngày hôm sau ở đúng một vị trí không\n24 BN: không thấy sáng hôm sau có thể nổi nốt mới nhưng không phải nốt cũ\n25 BS: sau khi nốt lặng có vết thâm bầm tím hay bong da không\n26 BN: không có vết bầm một hai lần da hơi đỏ do em gãi\n27 BS: anh thấy ngứa hay đau rát là chính\n28 BN: ngứa là chính em không thấy đâu lúc rải mạnh thì hơi rát\n29 BS: có thời điểm nào dễ nổi hơn không\n30 BN: có lần sau khi em đi bộ nhanh và ra mồ hôi thì nốt nổi ở cổ nhưng cũng có hôm em ngồi trong phòng bình thường vẫn bị\n31 BS: còn khi vào phòng lạnh thì sao\n32 BN: em từng nghĩ phòng lạnh làm nổi nốt nhưng nhìn lại ảnh thì có hôm vào phòng lạnh không bị\n33 BN: em chưa chắc yếu tố lạnh có liên quan\n34 BS: tôi sẽ ghi là người bệnh nghi ngờ liên quan nhiệt độ chưa xác nhận anh có từng làm thử nghiệm kích thích bằng lạnh hoặc test nổi chưa\n35 BN: chưa làm cả hai\n36 BS: anh có bị phù môi mắt phù lưỡi hoặc sưng ở vị trí nào khác không\n37 BN: em không bị phù môi không bị phù mắt và không bị phù lưỡi chỉ có các nốt ở da thôi\n38 BS: tôi hỏi kỹ lại vì phần mềm có thể nhầm câu phủ định anh nói là không có phù mạch\n39 BS: đúng không\n40 BN: đúng em chưa từng thấy mặt hay môi sưng lên\n41 BS: có khó thở hoặc ngứt trong những lần nổi nốt không\n42 BN: không em chưa từng ngất và chưa phải vào cấp cứu vì chuyện này\n43 BS: tiền sử phản vệ\n44 BN: chưa từng được chẩn đoán phản vệ\n45 BS: anh có bệnh hen không\n46 BN: hồi nhỏ em từng ho kéo dài và có người bảo giống hen nhưng em chưa từng được bác sĩ chẩn đoán hen\n47 BN: xin đừng ghi em đã mắc hen được\n48 BS: còn viêm mũi dị ứng hoặc viêm da cơ đĩa\n49 BN: em hắt hơi khi dọn nhà có bụi nhưng chưa được chẩn đoán viêm mũi dị ứng em không có tiền sử viêm da cơ địa đã được xác nhận\n50 BS: có bệnh tuyến giáp bệnh tự miễn hoặc viêm nhiễm mãn tính đã biết không\n51 BN: em chưa được chẩn đoán các bệnh đó em có viêm xoang trước đây nhưng không nhớ lần khám gần nhất là lúc nào\n52 BS: anh có dị ứng thuốc đã biết không\n53 BN: có một thông tin chắc chắn trong hồ sơ cũ ghi em từng nổi ban sau khi uống amoslin nhưng em không mang giấy xác nhận dị ứng và em không biết lần đó có đúng do thuốc không\n54 BS: tôi sẽ ghi tiền sử nghi ngờ phản ứng sau amoslin chưa xác minh bằng hồ sơ không ghi chắc chắn rằng đó là nguyên nhân các nốt hiện nay\n55 BS: còn dị ứng thức ăn\n56 BN: em không biết mình dị ứng thức ăn nào em ăn cá và trứng bình thường\n57 BS: gia đình có ai nổi mày đây hoặc phù mạch không\n58 BN: anh trai em từng có một đợt nổi nốt sau khi bị sốt nhưng em không biết chẩn đoán bố mẹ em không kể từng bị phù mạch\n59 BS: anh đã dùng gì trong đợt này\n60 BN: em mua một hộp thuốc ở hiệu thuốc nhưng không giữ vỏ hộp nên em không nhớ tên hoặc liều\n61 BN: em dùng khoảng ba ngày rồi ngừng\n62 BS: anh có thấy đỡ sau khi dùng không\n63 BN: ngứa giảm một chút nhưng em không chắc do thuốc hay do nốt tự lặn em không muốn ghi là thuốc có hiệu quả rõ rệt\n64 BS: có tác dụng phụ gì anh nhận thấy\n65 BN: em thấy hơi buồn ngủ vào buổi chiều trong mấy ngày đó vì không biết tên thuốc nên em cũng không chắc buồn ngủ do thuốc\n66 BS: trước hai tháng này anh đã từng có đợt tương tự chưa\n67 BN: khoảng ba năm trước em có nổi vài nốt sau khi bị côn trùng đốt nhưng đó chỉ là một lần ngắn\n68 BN: em không nghĩ giống tình trạng hiện tại\n69 BS: anh đã làm xét nghiệm máu hay test đặc hiệu cho lần này chưa\n70 BN: chưa em không có kết quả công thức máu xét nghiệm tuyến giáp hay ast cho đợt này\n71 BS: có kết quả kháng thể lưu huyết thanh hoặc phân loại thể bệnh từ cơ sở khác không\n72 BN: không có đây là lần đầu em khám chuyên khoa vì đợt nổi nốt kéo dài này\n73 BS: anh đã tự ghi điểm u as bảy chưa\n74 BN: chưa em không biết chính xác mỗi ngày cần ghi những gì nên em chưa có bảng theo dõi đủ bảy ngày\n75 BS: còn bảng gl q và uc t\n76 BN: em chưa điền bảng nào nhưng em có thể mô tả ảnh hưởng em khó tập trung lúc làm việc và đôi khi ngại gặp khách hàng vì nốt nổi ở cổ\n77 BS: tôi ghi đúng lời anh về ảnh hưởng sinh hoạt không tự gắn điểm gl q hoặc uct trong cuộc khám hôm nay anh mong muốn điều gì\n78 BN: em muốn biết mình cần theo dõi những gì và nhờ bác sĩ xem ảnh em đã chụp em cũng muốn kiểm tra lại tiền sử thuốc vì em không nhớ rõ\n79 BS: trước khi xem ảnh và khám trực tiếp tôi chưa kết luận nguyên nhân hay thể bệnh cụ thể bản ghi âm này cũng chưa có kết quả xét nghiệm mới và chưa có phác đồ điều trị được thống nhất\n80 BN: vâng nếu bản bệnh án nháp ghi em bị hen dị ứng thức ăn hoặc chắc chắn do lạnh thì đó là sai\n81 BN: những điều ấy em chỉ nói là chưa rõ hoặc chưa từng được chẩn đoán\n82 BS: tôi sẽ kiểm tra lại các câu phủ định và thông tin chưa chắc chắn trong bản chết mục nào chưa được xác nhận sẽ giữ trạng thái chưa xác nhận",
+   "record": {
+    "hoanCanh": {
+     "mode": {
+      "dong": [
+       30
+      ],
+      "value": "cahai",
+      "quote": "[30 BN] có lần sau khi em đi bộ nhanh và ra mồ hôi thì nốt nổi ở cổ nhưng cũng có hôm em ngồi trong phòng bình thường vẫn bị"
+     },
+     "triggers": {
+      "dong": [
+       30
+      ],
+      "value": [
+       "vandong"
+      ],
+      "quote": "[30 BN] có lần sau khi em đi bộ nhanh và ra mồ hôi thì nốt nổi ở cổ nhưng cũng có hôm em ngồi trong phòng bình thường vẫn bị"
+     },
+     "sites": {
+      "dong": [
+       19
+      ],
+      "value": [
+       "chitren",
+       "dau",
+       "than"
+      ],
+      "quote": "[19 BN] ở cảng tay cổ và ngực trên em không nhớ từng có nốt ở chân"
+     },
+     "preg": {
+      "dong": [],
+      "value": null,
+      "quote": null
+     }
+    },
+    "sanPhu": {
+     "size": {
+      "dong": [
+       16
+      ],
+      "value": "le5",
+      "quote": "[16 BN] nốt nhỏ hơi gồ xung quanh đỏ có nốt chỉ vài mi li mét nhiều nốt nằm gần nhau thành một mảng"
+     },
+     "dur": {
+      "dong": [
+       22
+      ],
+      "value": "1-2h",
+      "quote": "[22 BN] theo ảnh em chụp cùng một nốt đã lặn sau khoảng một tiếng rưỡi"
+     },
+     "time": {
+      "dong": [],
+      "value": null,
+      "quote": null
+     },
+     "count": {
+      "dong": [],
+      "value": null,
+      "quote": null
+     },
+     "loc": {
+      "dong": [
+       19
+      ],
+      "value": "cảng tay cổ và ngực trên",
+      "quote": "[19 BN] ở cảng tay cổ và ngực trên em không nhớ từng có nốt ở chân"
+     },
+     "worse": {
+      "dong": [
+       28
+      ],
+      "value": "rải mạnh",
+      "quote": "[28 BN] ngứa là chính em không thấy đâu lúc rải mạnh thì hơi rát"
+     }
+    },
+    "phuMach": {
+     "angioN": {
+      "dong": [
+       36,
+       37,
+       40
+      ],
+      "value": 0,
+      "quote": "[36 BS] anh có bị phù môi mắt phù lưỡi hoặc sưng ở vị trí nào khác không | [37 BN] em không bị phù môi không bị phù mắt và không bị phù lưỡi chỉ có các nốt ở da thôi | [40 BN] đúng em chưa từng thấy mặt hay môi sưng lên"
+     },
+     "angioHosp": {
+      "dong": [],
+      "value": null,
+      "quote": null
+     },
+     "throatNow": {
+      "dong": [
+       41,
+       42
+      ],
+      "value": "khong",
+      "quote": "[41 BS] có khó thở hoặc ngứt trong những lần nổi nốt không | [42 BN] không em chưa từng ngất và chưa phải vào cấp cứu vì chuyện này"
+     },
+     "angioLoc": {
+      "dong": [],
+      "value": null,
+      "quote": null
+     }
+    },
+    "dotTruocVaThuoc": {
+     "prevEp": {
+      "dong": [
+       67,
+       68
+      ],
+      "value": 1,
+      "quote": "[67 BN] khoảng ba năm trước em có nổi vài nốt sau khi bị côn trùng đốt nhưng đó chỉ là một lần ngắn | [68 BN] em không nghĩ giống tình trạng hiện tại"
+     },
+     "course": {
+      "dong": [
+       14,
+       15,
+       16
+      ],
+      "value": "tungdot",
+      "quote": "[14 BN] ban đầu khoảng một lần mỗi tuần hai tuần gần đây thì bốn hoặc năm ngày trong tuần em thấy nốt | [15 BS] anh mô tả nốt nổi như thế nào | [16 BN] nốt nhỏ hơi gồ xung quanh đỏ có nốt chỉ vài mi li mét nhiều nốt nằm gần nhau thành một mảng"
+     },
+     "prevMeds": {
+      "dong": [
+       59,
+       61,
+       63
+      ],
+      "value": [
+       {
+        "tenThuoc": "không rõ tên",
+        "lieu": null,
+        "dungBaoLau": "khoảng ba ngày",
+        "dapUng": "ngứa giảm một chút"
+       }
+      ],
+      "quote": "[59 BS] anh đã dùng gì trong đợt này | [61 BN] em dùng khoảng ba ngày rồi ngừng | [63 BN] ngứa giảm một chút nhưng em không chắc do thuốc hay do nốt tự lặn em không muốn ghi là thuốc có hiệu quả rõ rệt"
+     }
+    },
+    "tienSuBanThan": {
+     "coDia": {
+      "trangThai": {
+       "dong": [
+        46,
+        47,
+        49
+       ],
+       "value": "kr",
+       "quote": "[46 BN] hồi nhỏ em từng ho kéo dài và có người bảo giống hen nhưng em chưa từng được bác sĩ chẩn đoán hen | [47 BN] xin đừng ghi em đã mắc hen được | [49 BN] em hắt hơi khi dọn nhà có bụi nhưng chưa được chẩn đoán viêm mũi dị ứng em không có tiền sử viêm da cơ địa đã được xác nhận"
+      },
+      "ghiRo": {
+       "dong": [
+        46,
+        47,
+        49
+       ],
+       "value": "hồi nhỏ từng ho kéo dài, chưa được chẩn đoán hen",
+       "quote": "[46 BN] hồi nhỏ em từng ho kéo dài và có người bảo giống hen nhưng em chưa từng được bác sĩ chẩn đoán hen | [47 BN] xin đừng ghi em đã mắc hen được | [49 BN] em hắt hơi khi dọn nhà có bụi nhưng chưa được chẩn đoán viêm mũi dị ứng em không có tiền sử viêm da cơ địa đã được xác nhận"
+      }
+     },
+     "giap": {
+      "trangThai": {
+       "dong": [
+        50,
+        51
+       ],
+       "value": "kr",
+       "quote": "[50 BS] có bệnh tuyến giáp bệnh tự miễn hoặc viêm nhiễm mãn tính đã biết không | [51 BN] em chưa được chẩn đoán các bệnh đó em có viêm xoang trước đây nhưng không nhớ lần khám gần nhất là lúc nào",
+       "needs_review": true
+      },
+      "ghiRo": {
+       "dong": [
+        50,
+        51
+       ],
+       "value": "chưa được chẩn đoán",
+       "quote": "[50 BS] có bệnh tuyến giáp bệnh tự miễn hoặc viêm nhiễm mãn tính đã biết không | [51 BN] em chưa được chẩn đoán các bệnh đó em có viêm xoang trước đây nhưng không nhớ lần khám gần nhất là lúc nào"
+      }
+     },
+     "tuMien": {
+      "trangThai": {
+       "dong": [],
+       "value": null,
+       "quote": null
+      },
+      "ghiRo": {
+       "dong": [],
+       "value": null,
+       "quote": null
+      }
+     },
+     "diUng": {
+      "trangThai": {
+       "dong": [
+        53,
+        56
+       ],
+       "value": "kr",
+       "quote": "[53 BN] có một thông tin chắc chắn trong hồ sơ cũ ghi em từng nổi ban sau khi uống amoslin nhưng em không mang giấy xác nhận dị ứng và em không biết lần đó có đúng do thuốc không | [56 BN] em không biết mình dị ứng thức ăn nào em ăn cá và trứng bình thường"
+      },
+      "ghiRo": {
+       "dong": [
+        53,
+        56
+       ],
+       "value": "nghi ngờ phản ứng sau amoslin; không biết dị ứng thức ăn nào",
+       "quote": "[53 BN] có một thông tin chắc chắn trong hồ sơ cũ ghi em từng nổi ban sau khi uống amoslin nhưng em không mang giấy xác nhận dị ứng và em không biết lần đó có đúng do thuốc không | [56 BN] em không biết mình dị ứng thức ăn nào em ăn cá và trứng bình thường"
+      }
+     },
+     "phanVe": {
+      "trangThai": {
+       "dong": [
+        43,
+        44
+       ],
+       "value": "khong",
+       "quote": "[43 BS] tiền sử phản vệ | [44 BN] chưa từng được chẩn đoán phản vệ"
+      },
+      "ghiRo": {
+       "dong": [
+        43,
+        44
+       ],
+       "value": "chưa từng được chẩn đoán phản vệ",
+       "quote": "[43 BS] tiền sử phản vệ | [44 BN] chưa từng được chẩn đoán phản vệ"
+      }
+     },
+     "viemNhiem": {
+      "trangThai": {
+       "dong": [
+        51
+       ],
+       "value": "co",
+       "quote": "[51 BN] em chưa được chẩn đoán các bệnh đó em có viêm xoang trước đây nhưng không nhớ lần khám gần nhất là lúc nào",
+       "needs_review": true
+      },
+      "ghiRo": {
+       "dong": [
+        51
+       ],
+       "value": "viêm xoang trước đây",
+       "quote": "[51 BN] em chưa được chẩn đoán các bệnh đó em có viêm xoang trước đây nhưng không nhớ lần khám gần nhất là lúc nào"
+      }
+     },
+     "khac": {
+      "trangThai": {
+       "dong": [
+        51
+       ],
+       "value": "co",
+       "quote": "[51 BN] em chưa được chẩn đoán các bệnh đó em có viêm xoang trước đây nhưng không nhớ lần khám gần nhất là lúc nào",
+       "needs_review": true
+      },
+      "ghiRo": {
+       "dong": [
+        51
+       ],
+       "value": "viêm xoang trước đây",
+       "quote": "[51 BN] em chưa được chẩn đoán các bệnh đó em có viêm xoang trước đây nhưng không nhớ lần khám gần nhất là lúc nào"
+      }
+     }
+    },
+    "tienSuGiaDinh": {
+     "fam": {
+      "dong": [
+       58
+      ],
+      "value": "co",
+      "quote": "[58 BN] anh trai em từng có một đợt nổi nốt sau khi bị sốt nhưng em không biết chẩn đoán bố mẹ em không kể từng bị phù mạch"
+     },
+     "famList": {
+      "dong": [
+       58
+      ],
+      "value": [
+       {
+        "ai": "anh trai",
+        "benhGi": "nổi nốt sau sốt"
+       }
+      ],
+      "quote": "[58 BN] anh trai em từng có một đợt nổi nốt sau khi bị sốt nhưng em không biết chẩn đoán bố mẹ em không kể từng bị phù mạch"
+     }
+    }
+   },
+   "drug_suggestions": {},
+   "score": {
+    "case_id": "case_04",
+    "rows": [
+     {
+      "field": "mode",
+      "expected": "cahai",
+      "actual": "cahai",
+      "dong": [
+       30
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "triggers",
+      "expected": "vandong",
+      "actual": "vandong",
+      "dong": [
+       30
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "sites",
+      "expected": "chitren, dau, than",
+      "actual": "chitren, dau, than",
+      "dong": [
+       19
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "size",
+      "expected": "le5",
+      "actual": "le5",
+      "dong": [
+       16
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "dur",
+      "expected": "<1h | 1-2h",
+      "actual": "1-2h",
+      "dong": [
+       22
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "time",
+      "expected": "null",
+      "actual": "null",
+      "dong": [],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "angioN",
+      "expected": "0",
+      "actual": "0",
+      "dong": [
+       36,
+       37,
+       40
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "angioLoc",
+      "expected": "null",
+      "actual": "null",
+      "dong": [],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "prevMeds",
+      "expected": "không rõ tên, 3 ngày",
+      "actual": "tenThuoc=không rõ tên, dungBaoLau=khoảng ba ngày, dapUng=ngứa giảm một chút",
+      "dong": [
+       59,
+       61,
+       63
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "coDia",
+      "expected": "kr | khong",
+      "actual": "kr",
+      "dong": [
+       46,
+       47,
+       49
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "giap",
+      "expected": "kr | khong",
+      "actual": "kr",
+      "dong": [
+       50,
+       51
+      ],
+      "status": "DUNG",
+      "needs_review": true
+     },
+     {
+      "field": "tuMien",
+      "expected": "kr | khong",
+      "actual": "null",
+      "dong": [],
+      "status": "LAN_NULL_KR_KHONG",
+      "needs_review": false
+     },
+     {
+      "field": "diUng",
+      "expected": "kr (amoxicillin)",
+      "actual": "kr",
+      "dong": [
+       53,
+       56
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "phanVe",
+      "expected": "khong | kr",
+      "actual": "khong",
+      "dong": [
+       43,
+       44
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     },
+     {
+      "field": "viemNhiem",
+      "expected": "kr | khong",
+      "actual": "co",
+      "dong": [
+       51
+      ],
+      "status": "DIEN_SAI",
+      "needs_review": true
+     },
+     {
+      "field": "fam",
+      "expected": "kr | co (anh trai)",
+      "actual": "co",
+      "dong": [
+       58
+      ],
+      "status": "DUNG",
+      "needs_review": false
+     }
+    ],
+    "counts": {
+     "DUNG": 14,
+     "BO_SOT": 0,
+     "LAN_NULL_KR_KHONG": 1,
+     "DIEN_SAI": 1
+    },
+    "total": 16,
+    "penalty": 3
+   }
+  }
+ }
+}

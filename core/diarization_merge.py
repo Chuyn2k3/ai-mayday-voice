@@ -5,6 +5,11 @@ from __future__ import annotations
 import re
 from typing import Any
 
+DOCTOR_ROLE = "Bác sĩ"
+PATIENT_ROLE = "Bệnh nhân"
+MIN_SENTENCES_FOR_VOICE = 10
+MAX_LINE_WORDS = 20
+MIN_QUESTION_GAP = 0.2
 _NUMBERED_LINE_RE = re.compile(r"^\s*(\d+)\s+(BS|BN)\s*:\s*(.*)$", re.IGNORECASE)
 
 
@@ -44,52 +49,74 @@ def _pick_speaker_for_segment(
     return str(nearest_turn.get("speaker", "SPEAKER_00"))
 
 
-def merge_asr_and_diarization(
-    asr_segments: list[dict[str, Any]],
+def speaker_sample(segments: list[dict[str, Any]], speaker_turns: list[dict[str, Any]], max_lines: int = 40) -> str:
+    """Phần đầu buổi khám kèm nhãn SPEAKER_xx, để hỏi AI ai là bác sĩ."""
+    lines = [
+        f"{_pick_speaker_for_segment(float(s['start']), float(s['end']), speaker_turns)}: {s['text']}"
+        for s in segments[:max_lines]
+    ]
+    return "\n".join(lines)
+
+
+# Từ để hỏi đứng cuối câu, gồm cả tiếng miền Trung và miền Nam; sau nó có thể còn từ xưng hô.
+_QUESTION_END = re.compile(
+    r"\b(không|hông|chưa|gì|chi|nào|mô|đâu|sao|răng|bao lâu|bao nhiêu|mấy|nè|rứa|vậy|bao giờ)"
+    r"( ạ| em| anh| chị| bác| chú| cô)?$"
+)
+
+
+def guess_doctor_by_questions(segments: list[dict[str, Any]], speaker_turns: list[dict[str, Any]]) -> str | None:
+    """Người hay kết câu bằng từ để hỏi hơn hẳn là bác sĩ. None nếu hai người sát nhau.
+
+    Chỉ dùng để biết ai nói, không điền ô bệnh án nào. Dùng thay cho việc hỏi AI vì AI trả lời không ổn định:
+    cùng một ghi âm có lần chọn ngược, làm mất gần hết bệnh án mà không báo gì.
+    """
+    counts: dict[str, list[int]] = {}
+    for seg in segments:
+        speaker = _pick_speaker_for_segment(float(seg["start"]), float(seg["end"]), speaker_turns)
+        text = re.sub(r"[.,!?;:]", "", str(seg["text"]).lower()).strip()
+        tally = counts.setdefault(speaker, [0, 0])
+        tally[0] += bool(_QUESTION_END.search(text))
+        tally[1] += 1
+    if len(counts) < 2:
+        return None
+    (first, name), (second, _) = sorted(((asked / total, spk) for spk, (asked, total) in counts.items()), reverse=True)[:2]
+    return name if first - second >= MIN_QUESTION_GAP else None
+
+
+def assign_roles(
+    segments: list[dict[str, Any]],
     speaker_turns: list[dict[str, Any]],
-) -> list[dict[str, Any]]:
-    """Gán nhãn người nói cho từng đoạn ASR và gộp các đoạn liên tiếp cùng người nói."""
-    assigned: list[dict[str, Any]] = []
-    for seg in asr_segments:
-        text = str(seg.get("text", "")).strip()
-        if not text:
-            continue
-        start = float(seg.get("start", 0.0))
-        end = float(seg.get("end", start))
-        speaker = _pick_speaker_for_segment(start, end, speaker_turns)
-        if assigned and assigned[-1]["speaker"] == speaker:
-            assigned[-1]["end"] = max(float(assigned[-1]["end"]), end)
-            assigned[-1]["text"] = f"{assigned[-1]['text']} {text}".strip()
+    doctor: str | None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Gắn vai cho từng câu rồi ghép các câu liền nhau của cùng một người.
+
+    `doctor`: nhãn AI chọn là bác sĩ. Sai vai thì validator xoá gần hết bệnh án, nên mọi chỗ không chắc đều
+    kèm cảnh báo để bác sĩ xem lại.
+    """
+    speakers = [_pick_speaker_for_segment(float(s["start"]), float(s["end"]), speaker_turns) for s in segments]
+    names = set(speakers)
+    warnings: list[str] = []
+    if len(names) < 2:
+        doctor = None
+        warnings.append("Chỉ tách được một giọng nói: mọi câu tạm tính là của bệnh nhân, cần xem lại vai.")
+    elif doctor not in names:
+        doctor = speakers[0]
+        warnings.append("AI không nhận ra ai là bác sĩ: tạm coi người nói đầu tiên là bác sĩ, cần xem lại vai.")
+    if len(names) > 1 and len(segments) < MIN_SENTENCES_FOR_VOICE:
+        warnings.append("Buổi khám quá ngắn để tách giọng chắc chắn, cần xem lại ai nói câu nào.")
+
+    merged: list[dict[str, Any]] = []
+    for seg, speaker in zip(segments, speakers):
+        role = DOCTOR_ROLE if speaker == doctor else PATIENT_ROLE
+        item = {"start": seg["start"], "end": seg["end"], "speaker": role, "text": str(seg["text"]).strip()}
+        # Lượt nói dài vẫn cắt dòng để số dòng dẫn chứng chỉ đúng chỗ
+        if merged and merged[-1]["speaker"] == role and len(merged[-1]["text"].split()) < MAX_LINE_WORDS:
+            merged[-1]["end"] = item["end"]
+            merged[-1]["text"] += f" {item['text']}"
         else:
-            assigned.append(
-                {
-                    "start": round(start, 2),
-                    "end": round(end, 2),
-                    "speaker": speaker,
-                    "text": text,
-                }
-            )
-    return assigned
-
-
-def apply_speaker_roles(
-    diarized_segments: list[dict[str, Any]],
-    role_map: dict[str, str],
-) -> list[dict[str, Any]]:
-    """Thay nhãn SPEAKER_xx bằng vai trò do LLM nhận diện (Bác sĩ / Bệnh nhân)."""
-    labeled: list[dict[str, Any]] = []
-    for seg in diarized_segments:
-        raw_speaker = str(seg.get("speaker", "SPEAKER_00"))
-        role = role_map.get(raw_speaker, raw_speaker)
-        labeled.append(
-            {
-                "start": seg.get("start", 0.0),
-                "end": seg.get("end", 0.0),
-                "speaker": role,
-                "text": str(seg.get("text", "")).strip(),
-            }
-        )
-    return labeled
+            merged.append(item)
+    return merged, warnings
 
 
 def _normalize_short_role(seg: dict[str, Any]) -> str:

@@ -13,24 +13,22 @@ class CpuProfile:
     asr_model: str
     llm_repo_id: str
     llm_filename: str
-    n_ctx: int = 9000
-    cache_bytes: int = 512 * 1024 * 1024
+    n_ctx: int = 16384
 
 
-# Theo bản review 28/12/2026: dùng thống nhất Qwen3-4B-Instruct-2507 Q4_K_M
+# Chọn Gemma-4-E4B sau khi chấm cùng lời ra lệnh trên case_03/04 (28/12/2026, 4 nhân CPU):
+# Qwen3-4B 20/32 ô, Qwen3.5-4B 24/32, Gemma-4-E4B 28/32 và nhanh nhất. Dùng thống nhất
 # và Whisper large-v3-turbo int8 trên cả Kaggle lẫn máy chủ Linux CPU.
 # Chưa cần profile 16gb, Qwen 7B hay Metal/MPS.
 DEFAULT_PROFILE = CpuProfile(
     name="cpu",
     description=(
         "Chuẩn Linux CPU: faster-whisper large-v3-turbo INT8 + "
-        "Qwen3-4B-Instruct-2507 GGUF Q4_K_M (~2.5 GB, n_ctx=9000, cache_prompt)"
+        "Gemma-4-E4B-it GGUF Q4_K_M (~5 GB, RAM đỉnh khoảng 7 GB)"
     ),
     asr_model="large-v3-turbo",
-    llm_repo_id="unsloth/Qwen3-4B-Instruct-2507-GGUF",
-    llm_filename="Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
-    n_ctx=9000,
-    cache_bytes=512 * 1024 * 1024,
+    llm_repo_id="unsloth/gemma-4-E4B-it-GGUF",
+    llm_filename="gemma-4-E4B-it-Q4_K_M.gguf",
 )
 
 CPU_PROFILES: dict[str, CpuProfile] = {
@@ -40,6 +38,11 @@ CPU_PROFILES: dict[str, CpuProfile] = {
 DEFAULT_CPU_PROFILE: str = "cpu"
 LOCAL_GGUF_PATH: str | None = os.getenv("LOCAL_GGUF_PATH") or None
 LOCAL_ASR_MODEL_PATH: str | None = os.getenv("LOCAL_ASR_MODEL_PATH") or None
+# "zipformer" (mặc định) hoặc "whisper"
+ASR_ENGINE: str = os.getenv("ASR_ENGINE", "zipformer").strip().lower()
+if ASR_ENGINE not in ("zipformer", "whisper"):
+    raise ValueError(f"ASR_ENGINE phải là zipformer hoặc whisper, đang là {ASR_ENGINE!r}")
+ASR_BEAM: int = 5
 CPU_THREADS: int = max(2, (os.cpu_count() or 4) - 1)
 
 

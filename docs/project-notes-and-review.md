@@ -5,6 +5,9 @@
 > **Ngày cập nhật:** 2026-12-28
 > **Thư mục dự án:** `/Users/onenet/Documents/ai-benh-an-may-day`
 
+>
+> **Đã thay đổi (28/12/2026, vòng 3):** mô hình, bộ nghe, tách giọng và nhận vai đều đã đổi. Xem [kiem-thu-cpu-2026-12-28.md](kiem-thu-cpu-2026-12-28.md); các mục dưới là lịch sử.
+
 ---
 
 ## 1. Bối cảnh & Mục tiêu dự án
