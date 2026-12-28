@@ -52,7 +52,7 @@ EXTRACTION_SYSTEM_PROMPT = (
 )
 
 # Phần chung đặt ngay sau lời thoại — giữ GIỐNG HỆT NHAU trên cả 3 lượt để KV cache ăn trọn tiền tố!
-_SHARED_INSTRUCTIONS = """Với mỗi ô: tìm trước các dòng BN (bệnh nhân) trả lời đúng ý đó, ghi số dòng vào "dong", rồi mới ghi "value".
+_SHARED_INSTRUCTIONS = """Với mỗi ô: tìm trước các dòng BN (bệnh nhân) trả lời đúng ý đó, ghi tối đa 3–4 số dòng chính vào "dong", rồi mới ghi "value".
 Dòng BS (bác sĩ) là câu hỏi. Thứ bác sĩ liệt kê trong câu hỏi KHÔNG phải là dữ kiện, chỉ tính khi bệnh nhân xác nhận.
 Không dòng nào nói về ý đó: "dong": [], "value": null (danh sách thì []).
 Viết tiếng Việt CÓ DẤU đầy đủ cho các ô chữ tự do."""

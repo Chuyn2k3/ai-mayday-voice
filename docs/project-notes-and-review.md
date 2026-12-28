@@ -266,10 +266,30 @@ Một số lỗi tiêu biểu trên `mock_may_day.wav`:
 - `core/drug_suggestions.py` đã hoạt động đúng trên output thật `case_03`: giữ nguyên `'cetirin'` và gợi ý `['Cetirizine', 'Levocetirizine', 'Chlorpheniramine']`.
 - `case_04.prevMeds` trích chuẩn: `tenThuoc="không rõ tên"`, `dungBaoLau="3 ngày"`.
 
-### 8.3. Điểm cần theo dõi tiếp
-- **Kiểm tra lại lỗi `Expecting ',' delimiter` ở Pass 1 `case_03`** (dù đã bật `response_format` JSON Schema).
+### 8.3. Sửa dứt điểm lỗi JSON Pass 1 `case_03` & kết quả `step3_qwen3_4b_clean`
+- **Nguyên nhân gốc đã tìm ra:** `core/schema.py` chưa đặt `maxItems` cho mảng `"dong"` và mảng enum (`triggers`, `sites`), khiến `Qwen3-4B` bị lặp dãy số dòng `[59..124]` và lặp `"tide", "tide", ...` cho tới khi chạm trần `1024 tokens` (`finish_reason: length`).
+- **Cách sửa:** thêm `maxItems` nguyên bản trong JSON Schema (`maxItems: 6` cho `dong`, `10` cho `prevMeds.dong`, `len(values)` cho `triggers`/`sites`) — xác minh `llama-cpp-python` biên dịch đúng sang GBNF — và nhắc ngắn trong `core/prompts.py` chỉ ghi tối đa 3–4 dòng BN chính.
+- **Kết quả chạy lại (`eval/results/step3_qwen3_4b_clean.json`):**
+
+| Chỉ số | Baseline `Qwen2.5-3B` | `Qwen3-4B` chưa `maxItems` | **`Qwen3-4B` + `maxItems` (Mới nhất)** |
+| :--- | :--- | :--- | :--- |
+| **`case_03`** | `5/16` (phạt `11`) | `5/16` (lỗi JSON Pass 1, phạt `14`) | **`11/16`** (`DIEN_SAI=3`, **`BO_SOT=0`**, `LAN=2`, **phạt=`8`** — Pass 1 đúng **`6/6`**!) |
+| **`case_04`** | `5/16` (phạt `13`) | `10/16` (phạt `8`) | **`9/16`** (`DIEN_SAI=3`, `BO_SOT=1`, `LAN=3`, phạt=`10`) |
+| **Tổng 2 ca** | `10/32` (phạt `24`) | `15/32` (phạt `22`) | **`20/32`** (`DIEN_SAI=6`, **`BO_SOT=1`**, `LAN=5`, **phạt=`18`**) |
+| **Thời gian** | `case_03`: `215s`, `case_04`: `183s` | `case_03`: `548s`, `case_04`: `202s` | `case_03`: **`206.6s`** (`pass1=91.9s`, `pass2=50.4s`, `pass3=64.3s`), `case_04`: **`186.8s`** (`pass1=88.0s`, `pass2=34.1s`, `pass3=64.7s`) |
+
+*(Khi ổ cứng thoáng 20 GB trống, `load_qwen_gguf()` chỉ mất **~9.8 giây**.)*
+
+### 8.4. Kiểm thử thực tế `faster-whisper large-v3-turbo (int8 + hotwords)` trên CPU
+- Đã chạy thực tế `transcribe_audio_cpu("mock_may_day.wav", asr_model="large-v3-turbo")` — chạy sạch không lỗi trên `faster-whisper 1.2.1` + `av 19.1.0`, thời gian **311.3s** (gồm cả tải model lần đầu ~4 phút; phần suy luận trên CPU chỉ ~1 phút).
+- So với `whisper-small` trên cùng `mock_may_day.wav`:
+  - `sẩn phù`, `cọ xát`, `tì đè`, `thắt lưng`, `hai cẳng tay`, `khó thở hay khó nuốt`, `chẩn đoán`, `không rõ`, `viêm mũi dị ứng`, `viêm da cơ địa`, `bệnh tự miễn`: **đều nghe đúng!**
+  - Tên thuốc: **`cetirizine 10mg`** (trước: `kê tí riêng y nê`), **`fexofenaine 180mg`** (trước: `phê khóng ena y nê` — gợi ý thuốc bắt chuẩn `Fexofenadine`!).
+- **Lưu ý:** `mock_may_day.wav` là giọng máy macOS `say`, chỉ dùng kiểm tra luồng kỹ thuật và tốc độ; để chấm chính thức nghe tên thuốc tiếng Anh cần **giọng người thật đóng vai** (và so sánh thêm với `PhoWhisper`).
+
+### 8.5. Điểm cần theo dõi tiếp
+- **`case_03.prevMeds`**: lần này model bám nhầm sang dòng `[72–81]` (thuốc giảm đau nghi dị ứng) thay vì `[84–93]` (`cetirizine`). Cần thêm hướng dẫn phân biệt thuốc *dùng cho đợt mày đay này* vs thuốc *nghi gây dị ứng* trên tập dev.
 - **Thêm 5–10 ca giả lập mới** để làm tập chấm cuối cùng (không sửa prompt dựa trên tập chấm cuối).
-- **Dọn cache HuggingFace cũ trên máy thử nghiệm** (ổ cứng còn **3.7 GB trống** do `blobs/` còn ~4.7 GB).
 - **So sánh `large-v3-turbo int8 + hotwords` vs `PhoWhisper`** trên file ghi âm giả lập **giọng người thật đóng vai**.
 
 ---

@@ -108,8 +108,12 @@ def create_empty_record() -> dict[str, Any]:
     }
 
 
-def _dong_schema() -> dict[str, Any]:
-    return {"type": "array", "items": {"type": "integer", "minimum": 1}}
+def _dong_schema(max_items: int = 6) -> dict[str, Any]:
+    return {
+        "type": "array",
+        "maxItems": max_items,
+        "items": {"type": "integer", "minimum": 1},
+    }
 
 
 def _single_enum_field_schema(values: tuple[str, ...]) -> dict[str, Any]:
@@ -135,6 +139,7 @@ def _multi_enum_field_schema(values: tuple[str, ...]) -> dict[str, Any]:
                 "anyOf": [
                     {
                         "type": "array",
+                        "maxItems": len(values),
                         "items": {"type": "string", "enum": list(values)},
                     },
                     {"type": "null"},
@@ -174,11 +179,12 @@ def _prev_meds_field_schema() -> dict[str, Any]:
         "additionalProperties": False,
         "required": ["dong", "value"],
         "properties": {
-            "dong": _dong_schema(),
+            "dong": _dong_schema(max_items=10),
             "value": {
                 "anyOf": [
                     {
                         "type": "array",
+                        "maxItems": 6,
                         "items": {
                             "type": "object",
                             "additionalProperties": False,
@@ -209,11 +215,12 @@ def _fam_list_field_schema() -> dict[str, Any]:
         "additionalProperties": False,
         "required": ["dong", "value"],
         "properties": {
-            "dong": _dong_schema(),
+            "dong": _dong_schema(max_items=6),
             "value": {
                 "anyOf": [
                     {
                         "type": "array",
+                        "maxItems": 6,
                         "items": {
                             "type": "object",
                             "additionalProperties": False,
