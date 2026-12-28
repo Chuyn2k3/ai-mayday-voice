@@ -6,26 +6,12 @@
 ## Cấu trúc dự án
 
 ```text
-ai-benh-an-may-day/
-├── core/                         # Lõi dùng chung (thuần Python, tương thích 3.9–3.13)
-│   ├── schema.py                 # Schema JSON 6 nhóm, enum chuẩn & JSON Schema (GBNF)
-│   ├── prompts.py                # Prompt tiếng Việt cho nhận diện vai & trích xuất JSON
-│   ├── validator.py              # Hậu kiểm trung thực (schema, enum, xác minh quote)
-│   ├── diarization_merge.py      # Ghép mốc thời gian ASR + nhãn người nói
-│   ├── formatting.py             # Hiển thị bảng Markdown tiếng Việt kèm trích dẫn gốc
-│   └── mock_dialogue.py          # Kịch bản hội thoại giả lập 100% hư cấu
-├── notebooks/
-│   ├── build_notebook.py         # Script sinh notebook đồng bộ với core/
-│   └── kaggle_may_day_ai.ipynb   # Notebook 4 bước tự chứa cho Kaggle GPU T4
-├── cpu_app/                      # Bản nén nhẹ chạy thuần CPU (8GB / 16GB RAM)
-│   ├── config.py                 # Cấu hình 2 profile 8gb & 16gb
-│   ├── pipeline_cpu.py           # Pipeline INT8 + GGUF Q4_K_M + JSON Schema Grammar
-│   ├── app_gradio.py             # Giao diện Gradio cục bộ (127.0.0.1:7860)
-│   ├── requirements-cpu.txt
-│   └── README_CPU.md
-├── docs/
-│   └── design-spec.md            # Tài liệu thiết kế hệ thống
-└── tests/                        # Bộ kiểm thử tự động (unittest)
+core/        Lõi thuần Python: khung dữ liệu, lời ra lệnh, chia vai, hậu kiểm
+cpu_app/     Chạy trên CPU: nghe (asr_zipformer), tách giọng (speaker_embed), quy trình (pipeline_cpu), giao diện
+eval/        10 kịch bản vùng miền, đáp án và bộ chấm điểm
+notebooks/   Notebook Kaggle, sinh từ core/ và cpu_app/ bằng build_notebook.py
+tests/       Kiểm thử nhanh, không cần mô hình
+docs/        Thiết kế, ghi chú, kết quả kiểm thử (docs/kiem-thu-cpu-2026-12-28.md)
 ```
 
 ## Cách chạy nhanh

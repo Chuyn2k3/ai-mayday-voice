@@ -1,6 +1,6 @@
 """Định nghĩa schema JSON 6 nhóm cho bệnh án mày đay mạn tính (Da liễu).
 
-Với LLM (Qwen3-4B): mỗi ô lá có thứ tự khóa {"dong": [số dòng], "value": ...}
+Bản lưu: mỗi ô lá có thứ tự khóa {"dong": [số dòng], "value": ...}
 ("dong" BẮT BUỘC đứng TRƯỚC "value" để GBNF ép model tìm bằng chứng trước khi chọn giá trị).
 Sau khi qua validator, mỗi ô được gắn thêm "quote" (trích thẳng từ số dòng, AI không phải chép lại)
 và cờ "needs_review" (nếu dùng chung dòng cho >= 3 ô tiền sử).
@@ -348,20 +348,10 @@ MULTI_PASS_SCHEMAS: tuple[tuple[str, dict[str, Any]], ...] = (
 )
 
 SPEAKER_ROLES_JSON_SCHEMA: dict[str, Any] = {
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "title": "SpeakerRoles",
     "type": "object",
     "additionalProperties": False,
-    "required": ["roles"],
-    "properties": {
-        "roles": {
-            "type": "object",
-            "additionalProperties": {
-                "type": "string",
-                "enum": ["Bác sĩ", "Bệnh nhân", "Không rõ"],
-            },
-        }
-    },
+    "required": ["bac_si"],
+    "properties": {"bac_si": {"type": "string", "enum": ["SPEAKER_00", "SPEAKER_01"]}},
 }
 
 FIELD_LABELS_VI: dict[str, Any] = {

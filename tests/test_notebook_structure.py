@@ -23,7 +23,7 @@ def _strip_magics(source: str) -> str:
 
 
 class TestNotebookAndCpuApp(unittest.TestCase):
-    def test_notebook_structure_synced_with_qwen3_cpu_review(self) -> None:
+    def test_notebook_structure_synced_with_cpu_app(self) -> None:
         self.assertTrue(NOTEBOOK_PATH.exists(), f"Không tìm thấy {NOTEBOOK_PATH}")
         nb = json.loads(NOTEBOOK_PATH.read_text(encoding="utf-8"))
         self.assertEqual(nb.get("nbformat"), 4)
@@ -39,11 +39,11 @@ class TestNotebookAndCpuApp(unittest.TestCase):
 
         self.assertIn("giọng người thật", full_md.lower())
         self.assertIn("large-v3-turbo", full_code)
-        self.assertIn("hotwords=DERMATOLOGY_ASR_HOTWORDS", full_code)
         self.assertIn("PhoWhisper", full_md)
-        self.assertIn("Qwen3-4B-Instruct-2507-Q4_K_M.gguf", full_code)
+        self.assertIn("speaker_embed.py", full_code)
+        self.assertIn("gemma-4-E4B-it-Q4_K_M.gguf", full_code)
         self.assertNotIn("Qwen/Qwen2.5-7B-Instruct", full_code)
-        self.assertIn("LlamaRAMCache", full_code)
+        self.assertIn("condition_on_previous_text=False", full_code)
         self.assertIn("find_drug_suggestions", full_code)
         self.assertIn("gradio", full_code.lower())
 
@@ -65,14 +65,14 @@ class TestNotebookAndCpuApp(unittest.TestCase):
                 else:
                     self.fail(f"Lỗi cú pháp tại code cell #{idx}: {exc}")
 
-    def test_cpu_app_config_default_qwen3_turbo(self) -> None:
+    def test_cpu_app_config_default_models(self) -> None:
         from cpu_app.config import get_profile
 
         prof = get_profile()
         self.assertEqual(prof.asr_model, "large-v3-turbo")
-        self.assertEqual(prof.llm_repo_id, "unsloth/Qwen3-4B-Instruct-2507-GGUF")
-        self.assertEqual(prof.llm_filename, "Qwen3-4B-Instruct-2507-Q4_K_M.gguf")
-        self.assertEqual(prof.n_ctx, 9000)
+        self.assertEqual(prof.llm_repo_id, "unsloth/gemma-4-E4B-it-GGUF")
+        self.assertEqual(prof.llm_filename, "gemma-4-E4B-it-Q4_K_M.gguf")
+        self.assertEqual(prof.n_ctx, 16384)
 
 
 if __name__ == "__main__":

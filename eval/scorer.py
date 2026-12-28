@@ -37,6 +37,7 @@ _FIELD_PATHS: dict[str, tuple[str, ...]] = {
     "phanVe": ("tienSuBanThan", "phanVe", "trangThai"),
     "viemNhiem": ("tienSuBanThan", "viemNhiem", "trangThai"),
     "fam": ("tienSuGiaDinh", "fam"),
+    "throatNow": ("phuMach", "throatNow"),
 }
 
 
@@ -150,9 +151,14 @@ def _short_val(val: Any) -> str:
     return str(val)
 
 
-def score_case(case_id: str, record: dict[str, Any]) -> dict[str, Any]:
-    """Chấm điểm 1 ca theo bảng đáp án trong GROUND_TRUTH."""
-    gt = GROUND_TRUTH[case_id]
+def score_case(
+    case_id: str,
+    record: dict[str, Any],
+    gold: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Chấm điểm 1 ca; `gold` None thì dùng bảng đáp án GROUND_TRUTH."""
+    gt = GROUND_TRUTH[case_id] if gold is None else gold
+    fields = EVAL_FIELDS if gold is None else tuple(gold)
     rows: list[dict[str, Any]] = []
     counts = {
         STATUS_DUNG: 0,
@@ -162,7 +168,7 @@ def score_case(case_id: str, record: dict[str, Any]) -> dict[str, Any]:
     }
     penalty = 0
 
-    for field in EVAL_FIELDS:
+    for field in fields:
         node = _extract_node(record, field)
         val = node.get("value")
         dong = node.get("dong")
@@ -184,7 +190,7 @@ def score_case(case_id: str, record: dict[str, Any]) -> dict[str, Any]:
         "case_id": case_id,
         "rows": rows,
         "counts": counts,
-        "total": len(EVAL_FIELDS),
+        "total": len(fields),
         "penalty": penalty,
     }
 

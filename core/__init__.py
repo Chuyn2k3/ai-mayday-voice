@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from core.diarization_merge import (
-    apply_speaker_roles,
+    assign_roles,
     format_dialogue,
     format_numbered_dialogue,
-    merge_asr_and_diarization,
     parse_numbered_dialogue,
+    speaker_sample,
     transcript_to_numbered_lines,
 )
 from core.drug_suggestions import (
@@ -22,7 +22,6 @@ from core.prompts import (
     DERMATOLOGY_ASR_INITIAL_PROMPT,
     EXTRACTION_SYSTEM_PROMPT,
     SPEAKER_ROLE_SYSTEM_PROMPT,
-    build_extraction_messages,
     build_multipass_extraction_messages,
     build_shared_dialogue_prefix,
     build_speaker_role_messages,
@@ -78,8 +77,6 @@ __all__ = [
     "TRIGGER_VALUES",
     "URTICARIA_RECORD_JSON_SCHEMA",
     "YES_NO_VALUES",
-    "apply_speaker_roles",
-    "build_extraction_messages",
     "build_multipass_extraction_messages",
     "build_shared_dialogue_prefix",
     "build_speaker_role_messages",
@@ -89,8 +86,9 @@ __all__ = [
     "find_drug_suggestions",
     "format_dialogue",
     "format_numbered_dialogue",
+    "assign_roles",
+    "speaker_sample",
     "get_mock_dialogue_text",
-    "merge_asr_and_diarization",
     "parse_numbered_dialogue",
     "record_to_markdown_table",
     "suggest_drug_names",

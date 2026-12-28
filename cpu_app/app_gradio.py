@@ -12,7 +12,7 @@ from core.diarization_merge import format_numbered_dialogue
 from core.formatting import record_to_markdown_table
 from core.mock_dialogue import MOCK_DIALOGUE_TURNS
 from cpu_app.config import DEFAULT_PROFILE
-from cpu_app.pipeline_cpu import extract_record_cpu, load_qwen_gguf, run_full_cpu_pipeline
+from cpu_app.pipeline_cpu import extract_record_cpu, load_llm, run_full_cpu_pipeline
 
 
 def _save_json_temp(json_str: str) -> str:
@@ -44,9 +44,9 @@ def handle_analyze_audio(audio_file: str | None):
 def handle_demo_text():
     dialogue = format_numbered_dialogue(MOCK_DIALOGUE_TURNS)
     t0 = time.time()
-    llm = load_qwen_gguf()
+    llm = load_llm()
     record, warnings, _raw, pass_secs = extract_record_cpu(
-        llm, dialogue, multipass=True, return_pass_timings=True
+        llm, dialogue, return_pass_timings=True
     )
     elapsed = round(time.time() - t0, 2)
     json_str = json.dumps(record, ensure_ascii=False, indent=2)
@@ -56,7 +56,8 @@ def handle_demo_text():
 
 
 def build_app() -> gr.Blocks:
-    with gr.Blocks(title="AI Bệnh án Mày đay (Qwen3-4B CPU — Cục bộ)") as demo:
+    # analytics_enabled=False: Gradio mặc định gửi thống kê sử dụng ra ngoài
+    with gr.Blocks(title="AI Bệnh án Mày đay (CPU — Cục bộ)", analytics_enabled=False) as demo:
         gr.Markdown(
             f"""# AI Hỗ trợ Ghi nhận Bệnh án Mày đay Mạn tính — Bản chuẩn CPU
 > **Cấu hình:** {DEFAULT_PROFILE.description}
@@ -84,11 +85,13 @@ def build_app() -> gr.Blocks:
             fn=handle_analyze_audio,
             inputs=[audio_input],
             outputs=[dialogue_out, table_out, json_out, file_out],
+            concurrency_id="mo_hinh",  # hai nút không chạy cùng lúc: mỗi lần chạy cần khoảng 7 GB RAM
         )
         run_demo_btn.click(
             fn=handle_demo_text,
             inputs=[],
             outputs=[dialogue_out, table_out, json_out, file_out],
+            concurrency_id="mo_hinh",  # hai nút không chạy cùng lúc: mỗi lần chạy cần khoảng 7 GB RAM
         )
     return demo
 
