@@ -1,0 +1,644 @@
+{
+  "tag": "step1_baseline_qwen25_3b",
+  "meta": {
+    "model": "Qwen2.5-3B-Instruct Q4_K_M (baseline)",
+    "load_sec": 8.65,
+    "cases": {
+      "case_03": {
+        "elapsed_sec": 215.14,
+        "pass_secs": {
+          "pass1_hoan_canh_san_phu": 78.54,
+          "pass2_phu_mach_dot_thuoc": 53.2,
+          "pass3_tien_su": 82.93
+        },
+        "warnings": [
+          "[hoanCanh.mode] Có giá trị nhưng thiếu quote gốc -> đặt về null.",
+          "[phuMach.angioLoc] Có giá trị nhưng thiếu quote gốc -> đặt về null.",
+          "[tienSuBanThan.giap.trangThai] Có giá trị nhưng thiếu quote gốc -> đặt về null.",
+          "[tienSuBanThan.tuMien.trangThai] Có giá trị nhưng thiếu quote gốc -> đặt về null.",
+          "[tienSuBanThan.phanVe.trangThai] Có giá trị nhưng thiếu quote gốc -> đặt về null.",
+          "[tienSuGiaDinh.fam] Câu gốc chỉ xuất hiện ở lời Bác sĩ (có thể là câu hỏi gợi ý) -> đặt về null: 'Không, người nhà chưa ai bị tình trạng tương tự.'"
+        ]
+      },
+      "case_04": {
+        "elapsed_sec": 182.83,
+        "pass_secs": {
+          "pass1_hoan_canh_san_phu": 53.77,
+          "pass2_phu_mach_dot_thuoc": 55.26,
+          "pass3_tien_su": 73.21
+        },
+        "warnings": [
+          "[hoanCanh.mode] Có giá trị nhưng thiếu quote gốc -> đặt về null.",
+          "[tienSuBanThan.viemNhiem.trangThai] Câu gốc không khớp lời thoại (nghi bịa/diễn giải sai) -> đặt về null: 'Em không viêm dạ dày.'",
+          "[tienSuGiaDinh.fam] Câu gốc chỉ xuất hiện ở lời Bác sĩ (có thể là câu hỏi gợi ý) -> đặt về null: 'Gia đình không có ai nổi mày đay hoặc phù mặt.'"
+        ]
+      }
+    }
+  },
+  "scores": [
+    {
+      "case_id": "case_03",
+      "rows": [
+        {
+          "field": "mode",
+          "expected": "cahai",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "triggers",
+          "expected": "vandong (+nuoc/coxat)",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "sites",
+          "expected": "chitren, than, chiduoi",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "size",
+          "expected": "gt5",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "dur",
+          "expected": "2-6h",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "time",
+          "expected": "dem | chieu",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "angioN",
+          "expected": "2",
+          "actual": "2",
+          "dong": "-",
+          "status": "DUNG",
+          "needs_review": false
+        },
+        {
+          "field": "angioLoc",
+          "expected": "môi, mí mắt",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "prevMeds",
+          "expected": "cetirizine 10 mg, 10 ngày",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "coDia",
+          "expected": "co (viêm mũi DƯ)",
+          "actual": "co",
+          "dong": "-",
+          "status": "DUNG",
+          "needs_review": false
+        },
+        {
+          "field": "giap",
+          "expected": "kr",
+          "actual": "null",
+          "dong": "-",
+          "status": "LAN_NULL_KR_KHONG",
+          "needs_review": false
+        },
+        {
+          "field": "tuMien",
+          "expected": "null",
+          "actual": "null",
+          "dong": "-",
+          "status": "DUNG",
+          "needs_review": false
+        },
+        {
+          "field": "diUng",
+          "expected": "kr (giảm đau)",
+          "actual": "kr",
+          "dong": "-",
+          "status": "DUNG",
+          "needs_review": false
+        },
+        {
+          "field": "phanVe",
+          "expected": "khong | kr",
+          "actual": "null",
+          "dong": "-",
+          "status": "LAN_NULL_KR_KHONG",
+          "needs_review": false
+        },
+        {
+          "field": "viemNhiem",
+          "expected": "null",
+          "actual": "null",
+          "dong": "-",
+          "status": "DUNG",
+          "needs_review": false
+        },
+        {
+          "field": "fam",
+          "expected": "kr | co (mẹ)",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        }
+      ],
+      "counts": {
+        "DUNG": 5,
+        "BO_SOT": 9,
+        "LAN_NULL_KR_KHONG": 2,
+        "DIEN_SAI": 0
+      },
+      "total": 16,
+      "penalty": 11
+    },
+    {
+      "case_id": "case_04",
+      "rows": [
+        {
+          "field": "mode",
+          "expected": "cahai",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "triggers",
+          "expected": "vandong",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "sites",
+          "expected": "chitren, dau, than",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "size",
+          "expected": "le5",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "dur",
+          "expected": "<1h | 1-2h",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "time",
+          "expected": "null",
+          "actual": "null",
+          "dong": "-",
+          "status": "DUNG",
+          "needs_review": false
+        },
+        {
+          "field": "angioN",
+          "expected": "0",
+          "actual": "2",
+          "dong": "-",
+          "status": "DIEN_SAI",
+          "needs_review": false
+        },
+        {
+          "field": "angioLoc",
+          "expected": "null",
+          "actual": "cẳng tay, cổ và ngực trên",
+          "dong": "-",
+          "status": "DIEN_SAI",
+          "needs_review": false
+        },
+        {
+          "field": "prevMeds",
+          "expected": "không rõ tên, 3 ngày",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        },
+        {
+          "field": "coDia",
+          "expected": "kr | khong",
+          "actual": "khong",
+          "dong": "-",
+          "status": "DUNG",
+          "needs_review": false
+        },
+        {
+          "field": "giap",
+          "expected": "kr | khong",
+          "actual": "khong",
+          "dong": "-",
+          "status": "DUNG",
+          "needs_review": false
+        },
+        {
+          "field": "tuMien",
+          "expected": "kr | khong",
+          "actual": "khong",
+          "dong": "-",
+          "status": "DUNG",
+          "needs_review": false
+        },
+        {
+          "field": "diUng",
+          "expected": "kr (amoxicillin)",
+          "actual": "khong",
+          "dong": "-",
+          "status": "LAN_NULL_KR_KHONG",
+          "needs_review": false
+        },
+        {
+          "field": "phanVe",
+          "expected": "khong | kr",
+          "actual": "khong",
+          "dong": "-",
+          "status": "DUNG",
+          "needs_review": false
+        },
+        {
+          "field": "viemNhiem",
+          "expected": "kr | khong",
+          "actual": "null",
+          "dong": "-",
+          "status": "LAN_NULL_KR_KHONG",
+          "needs_review": false
+        },
+        {
+          "field": "fam",
+          "expected": "kr | co (anh trai)",
+          "actual": "null",
+          "dong": "-",
+          "status": "BO_SOT",
+          "needs_review": false
+        }
+      ],
+      "counts": {
+        "DUNG": 5,
+        "BO_SOT": 7,
+        "LAN_NULL_KR_KHONG": 2,
+        "DIEN_SAI": 2
+      },
+      "total": 16,
+      "penalty": 13
+    }
+  ],
+  "records": {
+    "case_03": {
+      "hoanCanh": {
+        "mode": {
+          "value": null,
+          "quote": null
+        },
+        "triggers": {
+          "value": null,
+          "quote": null
+        },
+        "sites": {
+          "value": null,
+          "quote": null
+        },
+        "preg": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "sanPhu": {
+        "size": {
+          "value": null,
+          "quote": null
+        },
+        "dur": {
+          "value": null,
+          "quote": null
+        },
+        "time": {
+          "value": null,
+          "quote": null
+        },
+        "count": {
+          "value": null,
+          "quote": null
+        },
+        "loc": {
+          "value": null,
+          "quote": null
+        },
+        "worse": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "phuMach": {
+        "angioN": {
+          "value": 2,
+          "quote": "chị bị phù môi một lần"
+        },
+        "angioHosp": {
+          "value": null,
+          "quote": null
+        },
+        "throatNow": {
+          "value": null,
+          "quote": null
+        },
+        "angioLoc": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "dotTruocVaThuoc": {
+        "prevEp": {
+          "value": 1,
+          "quote": "đợt trước chị bị phù môi một lần"
+        },
+        "course": {
+          "value": null,
+          "quote": null
+        },
+        "prevMeds": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "tienSuBanThan": {
+        "coDia": {
+          "trangThai": {
+            "value": "co",
+            "quote": "Em bị nổi những mảng đỏ và ngứa lập đi lập lại"
+          },
+          "ghiRo": {
+            "value": "viêm da cơ địa",
+            "quote": "Em bị nổi những mảng đỏ và ngứa lập đi lập lại"
+          }
+        },
+        "giap": {
+          "trangThai": {
+            "value": null,
+            "quote": null
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        },
+        "tuMien": {
+          "trangThai": {
+            "value": null,
+            "quote": null
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        },
+        "diUng": {
+          "trangThai": {
+            "value": "kr",
+            "quote": "Em không chắc hai việc có liên quan"
+          },
+          "ghiRo": {
+            "value": "em không chắc hai việc có liên quan, không nhớ có thuốc mới, hôm đó em ăn ở nhà như bình thường, trước đấy em có bị cảm nhẹ, nhưng em không chắc hai việc có liên quan",
+            "quote": "Em không nhớ có thuốc mới, hôm đó em ăn ở nhà như bình thường, trước đấy em có bị cảm nhẹ, nhưng em không chắc hai việc có liên quan"
+          }
+        },
+        "phanVe": {
+          "trangThai": {
+            "value": null,
+            "quote": null
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        },
+        "viemNhiem": {
+          "trangThai": {
+            "value": null,
+            "quote": null
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        },
+        "khac": {
+          "trangThai": {
+            "value": null,
+            "quote": null
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        }
+      },
+      "tienSuGiaDinh": {
+        "fam": {
+          "value": null,
+          "quote": null
+        },
+        "famList": {
+          "value": null,
+          "quote": null
+        }
+      }
+    },
+    "case_04": {
+      "hoanCanh": {
+        "mode": {
+          "value": null,
+          "quote": null
+        },
+        "triggers": {
+          "value": null,
+          "quote": null
+        },
+        "sites": {
+          "value": null,
+          "quote": null
+        },
+        "preg": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "sanPhu": {
+        "size": {
+          "value": null,
+          "quote": null
+        },
+        "dur": {
+          "value": null,
+          "quote": null
+        },
+        "time": {
+          "value": null,
+          "quote": null
+        },
+        "count": {
+          "value": null,
+          "quote": null
+        },
+        "loc": {
+          "value": null,
+          "quote": null
+        },
+        "worse": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "phuMach": {
+        "angioN": {
+          "value": 2,
+          "quote": "khoảng 2 tháng trước"
+        },
+        "angioHosp": {
+          "value": null,
+          "quote": null
+        },
+        "throatNow": {
+          "value": null,
+          "quote": null
+        },
+        "angioLoc": {
+          "value": "cẳng tay, cổ và ngực trên",
+          "quote": "Ở cẳng tay, cổ và ngực trên."
+        }
+      },
+      "dotTruocVaThuoc": {
+        "prevEp": {
+          "value": 1,
+          "quote": "một đợt"
+        },
+        "course": {
+          "value": null,
+          "quote": null
+        },
+        "prevMeds": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "tienSuBanThan": {
+        "coDia": {
+          "trangThai": {
+            "value": "khong",
+            "quote": "Em không nhớ từng có nốt ở chân."
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        },
+        "giap": {
+          "trangThai": {
+            "value": "khong",
+            "quote": "Em chưa được chẩn đoán bệnh tuyến giáp."
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        },
+        "tuMien": {
+          "trangThai": {
+            "value": "khong",
+            "quote": "Em chưa được chẩn đoán bệnh tự miễn."
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        },
+        "diUng": {
+          "trangThai": {
+            "value": "khong",
+            "quote": "Em không dị ứng thức ăn."
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        },
+        "phanVe": {
+          "trangThai": {
+            "value": "khong",
+            "quote": "Em không phản vệ."
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        },
+        "viemNhiem": {
+          "trangThai": {
+            "value": null,
+            "quote": null
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        },
+        "khac": {
+          "trangThai": {
+            "value": "khong",
+            "quote": "Em không có tiền sử bệnh khác."
+          },
+          "ghiRo": {
+            "value": null,
+            "quote": null
+          }
+        }
+      },
+      "tienSuGiaDinh": {
+        "fam": {
+          "value": null,
+          "quote": null
+        },
+        "famList": {
+          "value": null,
+          "quote": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "profile": "8gb",
+  "asr_model": "faster-whisper (small, int8)",
+  "diarization_method": "mfcc-clustering-cpu",
+  "role_map": {
+    "SPEAKER_00": "Bác sĩ",
+    "SPEAKER_01": "Bệnh nhân"
+  },
+  "labeled_dialogue": "[00:00 - 00:04] Bác sĩ: Chào chị, hôm nay chỉ đi khám vì lý do gì à?\n[00:04 - 00:09] Bệnh nhân: Dạ em bị nổi mẩn đó ngứa kiểu sẩn phú khoảng 2 tháng nay rồi bác sĩ.\n[00:09 - 00:18] Bác sĩ: Các nốt này tự nhiên nổi lên hai sau khi gặp yếu tố kích thích nào như lạnh, nắng, nước hai cỏ sát.\n[00:18 - 00:25] Bệnh nhân: Dạ vừa tự nhiên nổi lên, vừa hai nổi do hơn ở chỗ bị cỏ sát và tỷ đè dây áo với thác lưng à.\n[00:25 - 00:32] Bác sĩ: Mỗi nốt sẩn phú kích thước khoảng bao nhiêu và một nốt thường tồn tại bao lâu thì lạnh.\n[00:32 - 00:38] Bệnh nhân: Nốt thường to trên 5 mm, nổi lên khoảng 2-6 tiếng lạ lạn hết không để lại vết.\n[00:38 - 00:45] Bác sĩ: Nốt hai nổi vào buổi nào trong ngày, mỗi nột khoảng bao nhiêu nốt và mọc ở đâu?\n[00:45 - 00:53] Bệnh nhân: Hai nổi nhất vào ban đêm, mỗi lần tầm 20-50 nốt, chủ yếu ở lưng, bụng và hai càng tay à.\n[00:53 - 00:58] Bác sĩ: Có yếu tố nào làm tìm chạng ngứa và nổi nốt nặng hơn không chỉ?\n[00:58 - 01:02] Bệnh nhân: Dạ mỗi khi trời nóng hoặc mặc đồ chật là thấy nặng hơn do dẹp.\n[01:02 - 01:12] Bác sĩ: Chỉ đã từng bị sưng môi, sưng mí mắt hai phù mạch bao giờ chưa? Hiện tại có thấy khó thở hai khó nuốt không?\n[01:12 - 01:18] Bệnh nhân: Em từng bị sưng môi trên hai lần trước đây, hiện tại thì em không khó thở và không khó nuốt à.\n[01:19 - 01:26] Bác sĩ: Trước đột này chỉ từng bị tương tự mấy đột rồi và đột này diễn tiến liên tục hai từng đột.\n[01:26 - 01:32] Bệnh nhân: Trước đây em có bị một đột rồi à, đột này thì nổi liên tục ngày nào cũng có.\n[01:32 - 01:37] Bác sĩ: Chỉ đã dùng thuốc gì cho đột này, liều ra sau và thấy đợi không?\n[01:38 - 01:49] Bệnh nhân: Em có uống kê tí riêng y nê 10mg trong hai tuần nhưng ít đó, sau đó đổi sang phê khóng ena y nê 180mg được một tuần thì thấy đợi khoảng một nữa.\n[01:49 - 02:00] Bác sĩ: Về tiền sự bản thân, chỉ có bì hen, viêm mũi gì ứng, viêm gia cơ điệp, bệnh tự miễn, gì ứng thuốc hai xốc phản vệ không?\n[02:00 - 02:15] Bệnh nhân: Em bị viêm mũi gì ứng từ nhỏ, trước đi khám có nghe bác sĩ nghi ngờ bệnh tự miễn nhưng chưa được trần đoán chắc chắn. Em không có tiền sự gì ứng thuốc hai phản vệ, còn viêm giả dài thì em không gió vì chưa từng nội soi.\n[02:15 - 02:21] Bác sĩ: Trong gia đình có ai mắc bệnh thương tự hoặc bệnh cơ điệp gì ứng không chỉ?\n[02:21 - 02:23] Bệnh nhân: Dạ có mẹ em bị hen phế quản à.",
+  "record": {
+    "hoanCanh": {
+      "mode": {
+        "value": "tunhien",
+        "quote": "dạ em bị nổi mẩn kiểu sẩn phú khoảng 2 tháng nay rồi"
+      },
+      "triggers": {
+        "value": [
+          "lanh",
+          "nang",
+          "nuoc",
+          "tiepxuc"
+        ],
+        "quote": "các nốt này tự nhiên nổi lên hai sau khi gặp yếu tố kích thích như lạnh, nắng, nước hai cỏ sát"
+      },
+      "sites": {
+        "value": [
+          "than",
+          "chitren",
+          "chiduoi"
+        ],
+        "quote": "mỗi nốt sẩn phú kích thước khoảng bao nhiêu và một nốt thường tồn tại bao lâu thì lạnh"
+      },
+      "preg": {
+        "value": null,
+        "quote": null
+      }
+    },
+    "sanPhu": {
+      "size": {
+        "value": "gt5",
+        "quote": "nốt thường to trên 5 mm"
+      },
+      "dur": {
+        "value": "2-6h",
+        "quote": "nổi lên khoảng 2-6 tiếng lạ lạn hết không để lại vết"
+      },
+      "time": {
+        "value": "dem",
+        "quote": "hai nổi nhất vào ban đêm"
+      },
+      "count": {
+        "value": "20-50",
+        "quote": "mỗi lần tầm 20-50 nốt"
+      },
+      "loc": {
+        "value": "than",
+        "quote": "chủ yếu ở lưng, bụng và hai càng tay"
+      },
+      "worse": {
+        "value": "dẹp",
+        "quote": "mỗi khi trời nóng hoặc mặc đồ chật là thấy nặng hơn do dẹp"
+      }
+    },
+    "phuMach": {
+      "angioN": {
+        "value": null,
+        "quote": null
+      },
+      "angioHosp": {
+        "value": null,
+        "quote": null
+      },
+      "throatNow": {
+        "value": "khong",
+        "quote": "hiện tại thì em không khó thở và không khó nuốt"
+      },
+      "angioLoc": {
+        "value": null,
+        "quote": null
+      }
+    },
+    "dotTruocVaThuoc": {
+      "prevEp": {
+        "value": null,
+        "quote": null
+      },
+      "course": {
+        "value": "lientuc",
+        "quote": "đột này diễn tiến liên tục hai từng đột"
+      },
+      "prevMeds": {
+        "value": null,
+        "quote": null
+      }
+    },
+    "tienSuBanThan": {
+      "coDia": {
+        "trangThai": {
+          "value": "kr",
+          "quote": "em bị viêm mũi gì ứng từ nhỏ"
+        },
+        "ghiRo": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "giap": {
+        "trangThai": {
+          "value": "kr",
+          "quote": "em chưa từng nội soi"
+        },
+        "ghiRo": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "tuMien": {
+        "trangThai": {
+          "value": "kr",
+          "quote": "em chưa từng nội soi"
+        },
+        "ghiRo": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "diUng": {
+        "trangThai": {
+          "value": "kr",
+          "quote": "em chưa từng nội soi"
+        },
+        "ghiRo": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "phanVe": {
+        "trangThai": {
+          "value": "kr",
+          "quote": "em chưa từng nội soi"
+        },
+        "ghiRo": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "viemNhiem": {
+        "trangThai": {
+          "value": "kr",
+          "quote": "em chưa từng nội soi"
+        },
+        "ghiRo": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "khac": {
+        "trangThai": {
+          "value": "kr",
+          "quote": "em chưa từng nội soi"
+        },
+        "ghiRo": {
+          "value": null,
+          "quote": null
+        }
+      }
+    },
+    "tienSuGiaDinh": {
+      "fam": {
+        "value": "co",
+        "quote": "dạ có mẹ em bị hen phế quản"
+      },
+      "famList": {
+        "value": null,
+        "quote": null
+      }
+    }
+  },
+  "warnings": [
+    "[dotTruocVaThuoc.prevMeds] Có giá trị nhưng thiếu quote gốc -> đặt về null.",
+    "[tienSuGiaDinh.famList] Có giá trị nhưng thiếu quote gốc -> đặt về null."
+  ],
+  "markdown_table": "> **Lưu ý:** Kết quả chỉ là gợi ý trích xuất từ **ghi âm giả lập**. Hệ thống **không** chẩn đoán, **không** phân loại thể bệnh và **không** gợi ý điều trị. Bác sĩ luôn phải đối chiếu lại câu nói gốc.\n\n| Nhóm | Mục | Giá trị gợi ý | Câu nói gốc (quote) |\n| :--- | :--- | :--- | :--- |\n| HOÀN CẢNH | Hoàn cảnh khởi phát | **Tự nhiên** (`tunhien`) | \"dạ em bị nổi mẩn kiểu sẩn phú khoảng 2 tháng nay rồi\" |\n| HOÀN CẢNH | Yếu tố kích thích | Lạnh (`lanh`), Nắng (`nang`), Nước (`nuoc`), Tiếp xúc (`tiepxuc`) | \"các nốt này tự nhiên nổi lên hai sau khi gặp yếu tố kích thích như lạnh, nắng, nước hai cỏ sát\" |\n| HOÀN CẢNH | Vùng cơ thể bị | Thân mình (`than`), Chi trên (`chitren`), Chi dưới (`chiduoi`) | \"mỗi nốt sẩn phú kích thước khoảng bao nhiêu và một nốt thường tồn tại bao lâu thì lạnh\" |\n| HOÀN CẢNH | Thai kỳ / cho con bú | — *(Chưa đề cập / null)* | — |\n| SẨN PHÙ | Kích thước sẩn phù | **Trên 5 mm** (`gt5`) | \"nốt thường to trên 5 mm\" |\n| SẨN PHÙ | Thời gian tồn tại 1 nốt | 2-6h | \"nổi lên khoảng 2-6 tiếng lạ lạn hết không để lại vết\" |\n| SẨN PHÙ | Thời điểm hay nổi | **Đêm** (`dem`) | \"hai nổi nhất vào ban đêm\" |\n| SẨN PHÙ | Số lượng nốt | 20-50 | \"mỗi lần tầm 20-50 nốt\" |\n| SẨN PHÙ | Vị trí cụ thể | **Thân mình** (`than`) | \"chủ yếu ở lưng, bụng và hai càng tay\" |\n| SẨN PHÙ | Yếu tố làm nặng thêm | dẹp | \"mỗi khi trời nóng hoặc mặc đồ chật là thấy nặng hơn do dẹp\" |\n| PHÙ MẠCH | Số lần từng bị phù mạch | — *(Chưa đề cập / null)* | — |\n| PHÙ MẠCH | Số lần phù mạch phải đến viện | — *(Chưa đề cập / null)* | — |\n| PHÙ MẠCH | Đang khó thở / khó nuốt | **Không** (`khong`) | \"hiện tại thì em không khó thở và không khó nuốt\" |\n| PHÙ MẠCH | Vị trí phù mạch | — *(Chưa đề cập / null)* | — |\n| ĐỢT TRƯỚC VÀ THUỐC | Số đợt trước | — *(Chưa đề cập / null)* | — |\n| ĐỢT TRƯỚC VÀ THUỐC | Diễn tiến | **Liên tục** (`lientuc`) | \"đột này diễn tiến liên tục hai từng đột\" |\n| ĐỢT TRƯỚC VÀ THUỐC | Thuốc đã dùng | — *(Chưa đề cập / null)* | — |\n| TIỀN SỬ BẢN THÂN | Cơ địa (hen, viêm mũi DƯ, viêm da cơ địa) — Trạng thái | **Không rõ (có nhắc nhưng không chắc)** (`kr`) | \"em bị viêm mũi gì ứng từ nhỏ\" |\n| TIỀN SỬ BẢN THÂN | Cơ địa (hen, viêm mũi DƯ, viêm da cơ địa) — Ghi rõ | — *(Chưa đề cập / null)* | — |\n| TIỀN SỬ BẢN THÂN | Bệnh tuyến giáp — Trạng thái | **Không rõ (có nhắc nhưng không chắc)** (`kr`) | \"em chưa từng nội soi\" |\n| TIỀN SỬ BẢN THÂN | Bệnh tuyến giáp — Ghi rõ | — *(Chưa đề cập / null)* | — |\n| TIỀN SỬ BẢN THÂN | Bệnh tự miễn — Trạng thái | **Không rõ (có nhắc nhưng không chắc)** (`kr`) | \"em chưa từng nội soi\" |\n| TIỀN SỬ BẢN THÂN | Bệnh tự miễn — Ghi rõ | — *(Chưa đề cập / null)* | — |\n| TIỀN SỬ BẢN THÂN | Dị ứng — Trạng thái | **Không rõ (có nhắc nhưng không chắc)** (`kr`) | \"em chưa từng nội soi\" |\n| TIỀN SỬ BẢN THÂN | Dị ứng — Ghi rõ | — *(Chưa đề cập / null)* | — |\n| TIỀN SỬ BẢN THÂN | Phản vệ — Trạng thái | **Không rõ (có nhắc nhưng không chắc)** (`kr`) | \"em chưa từng nội soi\" |\n| TIỀN SỬ BẢN THÂN | Phản vệ — Ghi rõ | — *(Chưa đề cập / null)* | — |\n| TIỀN SỬ BẢN THÂN | Viêm nhiễm — Trạng thái | **Không rõ (có nhắc nhưng không chắc)** (`kr`) | \"em chưa từng nội soi\" |\n| TIỀN SỬ BẢN THÂN | Viêm nhiễm — Ghi rõ | — *(Chưa đề cập / null)* | — |\n| TIỀN SỬ BẢN THÂN | Tiền sử khác — Trạng thái | **Không rõ (có nhắc nhưng không chắc)** (`kr`) | \"em chưa từng nội soi\" |\n| TIỀN SỬ BẢN THÂN | Tiền sử khác — Ghi rõ | — *(Chưa đề cập / null)* | — |\n| TIỀN SỬ GIA ĐÌNH | Tiền sử gia đình | **Có** (`co`) | \"dạ có mẹ em bị hen phế quản\" |\n| TIỀN SỬ GIA ĐÌNH | Chi tiết gia đình | — *(Chưa đề cập / null)* | — |\n\n### Cảnh báo hậu kiểm (đã tự động đặt về `null` các ô thiếu căn cứ/sai định dạng)\n- [dotTruocVaThuoc.prevMeds] Có giá trị nhưng thiếu quote gốc -> đặt về null.\n- [tienSuGiaDinh.famList] Có giá trị nhưng thiếu quote gốc -> đặt về null.",
+  "timings": {
+    "asr_sec": 45.89,
+    "diarization_sec": 35.56,
+    "llm_sec": 418.67,
+    "total_sec": 500.12
+  }
+}

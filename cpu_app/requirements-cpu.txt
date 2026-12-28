@@ -1,0 +1,16 @@
+# Thư viện cốt lõi chạy nhẹ trên CPU (không cần GPU NVIDIA hay ffmpeg hệ thống)
+faster-whisper>=1.0.3
+llama-cpp-python>=0.2.90
+huggingface_hub>=0.23.0
+gradio>=4.40.0
+scipy>=1.11.0
+scikit-learn>=1.4.0
+numpy>=1.26.0
+soundfile>=0.12.1
+edge-tts>=6.1.0
+
+# Tùy chọn: tách giọng chính xác hơn trên CPU bằng SpeechBrain (kéo theo PyTorch CPU)
+# Nếu máy yếu hoặc muốn cài gọn nhẹ, có thể bỏ qua; pipeline sẽ tự fallback sang MFCC thuần scipy/numpy.
+# torch
+# librosa>=0.10.2
+# speechbrain>=1.0.0

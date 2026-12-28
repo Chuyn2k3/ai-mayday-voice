@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# OS & Jupyter
+.DS_Store
+.ipynb_checkpoints/
+
+# Audio files (only mock local audio; do not commit large media)
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.aiff
+
+# Model weights
+*.gguf
+*.bin
+*.pt
+*.pth
+*.safetensors
+
+# Environment / secrets
+.env
